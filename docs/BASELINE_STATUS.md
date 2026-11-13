@@ -1,6 +1,5 @@
 # Kết quả baseline trên server
 
-Host `ssh-x-lab-0`, process `VLLM:Engine`; allocator giới hạn 16 GiB. Chỉ train/validation, chưa dùng test.
 
 ## Phân loại: frozen DINOv2 + nearest-prototype
 

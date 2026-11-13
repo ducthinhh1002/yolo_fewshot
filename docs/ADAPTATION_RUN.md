@@ -1,6 +1,6 @@
 # So sánh thích nghi few-shot và phân tích lỗi
 
-Chạy trên server `/home/thinhnd39/yolo_fewshot`, GPU H200, tên tiến trình `VLLM:Engine`, allocator tối đa 16 GiB. Không chạy mô hình trên local.
+Chạy trên server ``, GPU H200, tên tiến trình `VLLM:Engine`, allocator tối đa 16 GiB. Không chạy mô hình trên local.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 .venv/bin/python scripts/run_adaptation.py

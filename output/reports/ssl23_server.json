@@ -1,0 +1,597 @@
+{
+  "training": {
+    "status": "passed",
+    "config": {
+      "seed": 20261108,
+      "process_name": "VLLM:Engine",
+      "max_vram_gib": 16,
+      "model": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "epochs": 10,
+      "batch_size": 32,
+      "accumulation": 2,
+      "workers": 4,
+      "backbone_lr": 1e-05,
+      "head_lr": 0.0005,
+      "weight_decay": 0.04,
+      "teacher_momentum": 0.996,
+      "student_temperature": 0.1,
+      "teacher_temperature_start": 0.04,
+      "teacher_temperature_end": 0.07,
+      "prototypes": 2048,
+      "local_views": 4,
+      "mask_ratio": 0.4,
+      "ibot_weight": 1.0,
+      "koleo_weight": 0.1,
+      "freeze_prototypes_epochs": 1,
+      "checkpoint_epochs": [
+        5,
+        10
+      ],
+      "eval_trials": 300,
+      "shots": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "policy": "Continue SSL from pretrained DINOv2-S/14 on all3455 C-NMC train images with labels stripped. Full student backbone trainable, EMA teacher; DINO cross-view CLS + iBOT masked-patch + KoLeo. Small-batch single-GPU adaptation, not original large-scale DINOv2 reproduction. No validation/test/AML images in SSL training."
+    },
+    "unique_unlabeled_images": 3455,
+    "epochs": 10,
+    "optimizer_steps": 540,
+    "student_trainable_parameters": 22056576,
+    "sampled_backbone_parameter_change_max_abs": 0.002238631248474121,
+    "teacher_parameters_require_grad": false,
+    "labels_used_for_ssl": false,
+    "test_or_external_used": false,
+    "history": [
+      {
+        "epoch": 1,
+        "unique_images": 3455,
+        "optimizer_steps_total": 54,
+        "seconds": 36.129533474799246,
+        "loss": 15.22171104395831,
+        "dino": 7.613555091398734,
+        "ibot": 7.555424027972752,
+        "koleo": 0.5273185519079022,
+        "teacher_entropy": 7.337676710552639,
+        "feature_std": 0.03265969981698112
+      },
+      {
+        "epoch": 2,
+        "unique_images": 3455,
+        "optimizer_steps_total": 108,
+        "seconds": 34.458649867679924,
+        "loss": 14.82121377521091,
+        "dino": 7.541076174488774,
+        "ibot": 7.29005163245731,
+        "koleo": -0.09914061378825594,
+        "teacher_entropy": 7.385472412462588,
+        "feature_std": 0.04829684244813742
+      },
+      {
+        "epoch": 3,
+        "unique_images": 3455,
+        "optimizer_steps_total": 162,
+        "seconds": 35.6289338869974,
+        "loss": 14.782464318805271,
+        "dino": 7.526628141049986,
+        "ibot": 7.270160405724137,
+        "koleo": -0.14324249830786828,
+        "teacher_entropy": 7.416325714853075,
+        "feature_std": 0.04924767636866481
+      },
+      {
+        "epoch": 4,
+        "unique_images": 3455,
+        "optimizer_steps_total": 216,
+        "seconds": 34.68622446618974,
+        "loss": 14.831463301623309,
+        "dino": 7.539189599178456,
+        "ibot": 7.3089266485638085,
+        "koleo": -0.16652887438734373,
+        "teacher_entropy": 7.463976732006779,
+        "feature_std": 0.0495514914876333
+      },
+      {
+        "epoch": 5,
+        "unique_images": 3455,
+        "optimizer_steps_total": 270,
+        "seconds": 34.42021344602108,
+        "loss": 14.786754219620317,
+        "dino": 7.533173931969537,
+        "ibot": 7.2718187791329845,
+        "koleo": -0.18238438334729937,
+        "teacher_entropy": 7.464049206839667,
+        "feature_std": 0.04981369645921169
+      },
+      {
+        "epoch": 6,
+        "unique_images": 3455,
+        "optimizer_steps_total": 324,
+        "seconds": 34.68709612265229,
+        "loss": 14.754092825783623,
+        "dino": 7.529288322837265,
+        "ibot": 7.243935222978945,
+        "koleo": -0.19130819042523703,
+        "teacher_entropy": 7.4638318264925925,
+        "feature_std": 0.04993428634824576
+      },
+      {
+        "epoch": 7,
+        "unique_images": 3455,
+        "optimizer_steps_total": 378,
+        "seconds": 33.75276102311909,
+        "loss": 14.727604345039085,
+        "dino": 7.525693553465384,
+        "ibot": 7.221689409679836,
+        "koleo": -0.1977860851696244,
+        "teacher_entropy": 7.4624204723923295,
+        "feature_std": 0.050038267064977576
+      },
+      {
+        "epoch": 8,
+        "unique_images": 3455,
+        "optimizer_steps_total": 432,
+        "seconds": 33.9814091399312,
+        "loss": 14.709572421179878,
+        "dino": 7.522657615167123,
+        "ibot": 7.207375610316241,
+        "koleo": -0.20460880589154032,
+        "teacher_entropy": 7.460709646896079,
+        "feature_std": 0.05010888011505207
+      },
+      {
+        "epoch": 9,
+        "unique_images": 3455,
+        "optimizer_steps_total": 486,
+        "seconds": 35.0067956908606,
+        "loss": 14.701726639712298,
+        "dino": 7.521733871212712,
+        "ibot": 7.200626337969744,
+        "koleo": -0.20633553423815304,
+        "teacher_entropy": 7.4606696808779684,
+        "feature_std": 0.0501436986098135
+      },
+      {
+        "epoch": 10,
+        "unique_images": 3455,
+        "optimizer_steps_total": 540,
+        "seconds": 35.36619221698493,
+        "loss": 14.696910619735718,
+        "dino": 7.5211386813057794,
+        "ibot": 7.196783441084403,
+        "koleo": -0.21011517279677921,
+        "teacher_entropy": 7.460274970089948,
+        "feature_std": 0.050187423894250835
+      }
+    ],
+    "memory": {
+      "device": "NVIDIA H200",
+      "peak_allocated_gib": 5.346584796905518,
+      "peak_reserved_gib": 5.802734375,
+      "allocator_limit_gib": 16
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "evaluation": "cnmc_val_only",
+    "classification_head": "frozen_cosine_nearest_prototype",
+    "trials": 300,
+    "threshold": 0.5,
+    "summary": [
+      {
+        "checkpoint": "original",
+        "shots_per_class": 1,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.47231905046721456,
+          "sd": 0.13979511794716606
+        },
+        "sensitivity": {
+          "mean": 0.47808649701015155,
+          "sd": 0.3157003741897255
+        },
+        "specificity": {
+          "mean": 0.6258628637280322,
+          "sd": 0.31754827603702707
+        },
+        "auroc": {
+          "mean": 0.6041883713279841,
+          "sd": 0.18025221933889163
+        },
+        "auprc": {
+          "mean": 0.7479679926342714,
+          "sd": 0.11261479142602394
+        }
+      },
+      {
+        "checkpoint": "original",
+        "shots_per_class": 5,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.5603289051628962,
+          "sd": 0.11469094821178961
+        },
+        "sensitivity": {
+          "mean": 0.5386038103184536,
+          "sd": 0.1907481114612015
+        },
+        "specificity": {
+          "mean": 0.6674272543935464,
+          "sd": 0.19967219293934213
+        },
+        "auroc": {
+          "mean": 0.6580045960408352,
+          "sd": 0.14716602750611465
+        },
+        "auprc": {
+          "mean": 0.782761155775621,
+          "sd": 0.09088226797466695
+        }
+      },
+      {
+        "checkpoint": "original",
+        "shots_per_class": 10,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.6055530432166658,
+          "sd": 0.1034062722881226
+        },
+        "sensitivity": {
+          "mean": 0.5761716033931302,
+          "sd": 0.15845005664865539
+        },
+        "specificity": {
+          "mean": 0.710556035724575,
+          "sd": 0.1454906713336667
+        },
+        "auroc": {
+          "mean": 0.7097145187847047,
+          "sd": 0.12551374873289536
+        },
+        "auprc": {
+          "mean": 0.8139516987518594,
+          "sd": 0.0760032716014661
+        }
+      },
+      {
+        "checkpoint": "original",
+        "shots_per_class": 20,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.6474478607987358,
+          "sd": 0.07965630335740753
+        },
+        "sensitivity": {
+          "mean": 0.6207759699624531,
+          "sd": 0.1270179992994543
+        },
+        "specificity": {
+          "mean": 0.7420858542206857,
+          "sd": 0.09743761357661165
+        },
+        "auroc": {
+          "mean": 0.7582398650382506,
+          "sd": 0.08600262638650658
+        },
+        "auprc": {
+          "mean": 0.8423125785963101,
+          "sd": 0.05089178324855295
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch5",
+        "shots_per_class": 1,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.4804089702781871,
+          "sd": 0.13537099541840833
+        },
+        "sensitivity": {
+          "mean": 0.46586844666944793,
+          "sd": 0.2813900301548975
+        },
+        "specificity": {
+          "mean": 0.6336934600979545,
+          "sd": 0.2890115722959496
+        },
+        "auroc": {
+          "mean": 0.5942313828134587,
+          "sd": 0.18544519365911113
+        },
+        "auprc": {
+          "mean": 0.7406012459163307,
+          "sd": 0.1152581164156737
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch5",
+        "shots_per_class": 5,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.5567491202433512,
+          "sd": 0.11691182111053201
+        },
+        "sensitivity": {
+          "mean": 0.5317007370324016,
+          "sd": 0.18272612795558382
+        },
+        "specificity": {
+          "mean": 0.6616940363007778,
+          "sd": 0.18549342929905502
+        },
+        "auroc": {
+          "mean": 0.646998612497832,
+          "sd": 0.1562863199826336
+        },
+        "auprc": {
+          "mean": 0.7744689964210686,
+          "sd": 0.09648307104861013
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch5",
+        "shots_per_class": 10,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.5935519346419792,
+          "sd": 0.10722583251750456
+        },
+        "sensitivity": {
+          "mean": 0.5580002781254346,
+          "sd": 0.15766451500793166
+        },
+        "specificity": {
+          "mean": 0.705243445692884,
+          "sd": 0.13361106490063765
+        },
+        "auroc": {
+          "mean": 0.6918717775640756,
+          "sd": 0.13746585523106572
+        },
+        "auprc": {
+          "mean": 0.8022034032223786,
+          "sd": 0.08394173068736169
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch5",
+        "shots_per_class": 20,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.6297772548074573,
+          "sd": 0.08303038309468387
+        },
+        "sensitivity": {
+          "mean": 0.5953094145459602,
+          "sd": 0.1270999091238736
+        },
+        "specificity": {
+          "mean": 0.7350129645635264,
+          "sd": 0.08226356723175814
+        },
+        "auroc": {
+          "mean": 0.7357010431626876,
+          "sd": 0.09855769784847691
+        },
+        "auprc": {
+          "mean": 0.8287089692372654,
+          "sd": 0.05928367404746168
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch10",
+        "shots_per_class": 1,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.48171072483172395,
+          "sd": 0.13134758227972437
+        },
+        "sensitivity": {
+          "mean": 0.4607843137254902,
+          "sd": 0.27077985679873406
+        },
+        "specificity": {
+          "mean": 0.6402909824258138,
+          "sd": 0.285742885342128
+        },
+        "auroc": {
+          "mean": 0.5959879949331651,
+          "sd": 0.18239091081307854
+        },
+        "auprc": {
+          "mean": 0.7417651642272607,
+          "sd": 0.11342552524349239
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch10",
+        "shots_per_class": 5,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.5575423441580526,
+          "sd": 0.11453615547762729
+        },
+        "sensitivity": {
+          "mean": 0.5291169517452371,
+          "sd": 0.17771942465013424
+        },
+        "specificity": {
+          "mean": 0.6665859982713914,
+          "sd": 0.18133111642642527
+        },
+        "auroc": {
+          "mean": 0.6490400039086599,
+          "sd": 0.15348796096514136
+        },
+        "auprc": {
+          "mean": 0.7758709256599006,
+          "sd": 0.09464814596022572
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch10",
+        "shots_per_class": 10,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.5948681823980806,
+          "sd": 0.10431743823865852
+        },
+        "sensitivity": {
+          "mean": 0.557843137254902,
+          "sd": 0.1520308587359907
+        },
+        "specificity": {
+          "mean": 0.7082051282051282,
+          "sd": 0.13038884537554662
+        },
+        "auroc": {
+          "mean": 0.693726224572226,
+          "sd": 0.13484602061924747
+        },
+        "auprc": {
+          "mean": 0.8036159862672466,
+          "sd": 0.08223697687754525
+        }
+      },
+      {
+        "checkpoint": "ssl_epoch10",
+        "shots_per_class": 20,
+        "trials": 300,
+        "macro_f1": {
+          "mean": 0.631185646911646,
+          "sd": 0.0815537702018217
+        },
+        "sensitivity": {
+          "mean": 0.5964358225559728,
+          "sd": 0.12401054982077524
+        },
+        "specificity": {
+          "mean": 0.7366522615960818,
+          "sd": 0.08080835006885655
+        },
+        "auroc": {
+          "mean": 0.7376456339414953,
+          "sd": 0.09647857865755281
+        },
+        "auprc": {
+          "mean": 0.8300450801901711,
+          "sd": 0.05797318691192932
+        }
+      }
+    ],
+    "diagnostics": {
+      "original": {
+        "mean_feature_std": 0.019864948658320412,
+        "covariance_effective_rank": 40.7133755105771,
+        "mean_pairwise_cosine": 0.8419596133800624,
+        "sampled_parameter_delta_max_abs": 0.0
+      },
+      "ssl_epoch5": {
+        "mean_feature_std": 0.03055010140514423,
+        "covariance_effective_rank": 51.51223768325673,
+        "mean_pairwise_cosine": 0.6299420204570004,
+        "sampled_parameter_delta_max_abs": 0.0005002915859222412
+      },
+      "ssl_epoch10": {
+        "mean_feature_std": 0.03246468600661403,
+        "covariance_effective_rank": 55.317015887306916,
+        "mean_pairwise_cosine": 0.5830246613601394,
+        "sampled_parameter_delta_max_abs": 0.0007213354110717773
+      }
+    },
+    "selected_by_validation20shot": "original",
+    "ssl_checkpoint_preferred_over_original": false,
+    "test_used": false,
+    "external_used": false,
+    "labels_used_for_ssl": false,
+    "memory": {
+      "device": "NVIDIA H200",
+      "peak_allocated_gib": 0.4602675437927246,
+      "peak_reserved_gib": 0.578125,
+      "allocator_limit_gib": 16
+    }
+  },
+  "smoke": {
+    "status": "passed",
+    "backbone_parameter_update_max_abs": 2.384185791015625e-07,
+    "teacher_no_grad": true,
+    "batch_size": 32,
+    "mask_patches_per_image": 102,
+    "losses": {
+      "loss": 14.893965721130371,
+      "dino": 7.186051368713379,
+      "ibot": 7.500261306762695,
+      "koleo": 2.076526165008545,
+      "teacher_entropy": 6.430234909057617,
+      "feature_std": 0.006817369721829891
+    },
+    "memory": {
+      "device": "NVIDIA H200",
+      "peak_allocated_gib": 5.050198078155518,
+      "peak_reserved_gib": 5.75,
+      "allocator_limit_gib": 16
+    }
+  },
+  "memory": {
+    "smoke": {
+      "peak_process_memory_mib": 6648,
+      "samples": 5,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    "train": {
+      "peak_process_memory_mib": 6704,
+      "samples": 346,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    "evaluation": {
+      "peak_process_memory_mib": 1278,
+      "samples": 79,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    }
+  },
+  "checkpoint_sha256": {
+    "teacher_epoch5": "8f63ccc7abe7a50155d68de825aa4ae5305a91ae822dd7b3138656f24108a7fa",
+    "teacher_epoch10": "18bbed47dc1b6fa7d6225c53bac51ec59f805749028f6062720b2777d83b4ba6"
+  },
+  "protocol": {
+    "sha256": {
+      "configs/ssl23.json": "ab369c3c32b61752506c8bf6d82ada75556f913c62fa5104a526d8e6dc855f30",
+      "bloodcells/ssl.py": "362c3309f30d3902a8f863c2d9c9ccc80732e237ac68bdad375cdf8415200596",
+      "scripts/run_ssl23.py": "6ad986516f98d1caeffe9d954520b3c6d09b2cb649eec8895ed17d7b7c2c13b4",
+      "runs/ssl23/unlabeled_train.json": "357bb4d97552095f8419b5427204db5966ace186ac3bf5a562b811faab5cd540",
+      "data/splits/cnmc_train.csv": "a11f54b5c3dd59954131513ac5881463925259802c0f26d181e3d36a44a04ad3"
+    },
+    "unlabeled_images": 3455,
+    "no_labels_in_training_dataset": true,
+    "initialization": "Pinned pretrained DINOv2; continued domain SSL, not random initialization",
+    "excluded_from_training": [
+      "cnmc_val",
+      "cnmc_test",
+      "aml_external_test",
+      "bccd"
+    ],
+    "objectives": [
+      "DINO cross-view CLS",
+      "iBOT masked patch",
+      "KoLeo"
+    ],
+    "references": [
+      "https://github.com/facebookresearch/dinov2",
+      "https://github.com/facebookresearch/dinov2/blob/main/dinov2/train/ssl_meta_arch.py"
+    ]
+  },
+  "test_used": false,
+  "method_scope": "Single-GPU DINOv2-style continued SSL: CLS distillation, masked patch, KoLeo. Smaller heads/crops/batch and random token masks; not exact original large-scale training recipe."
+}

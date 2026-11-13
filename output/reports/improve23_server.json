@@ -1,0 +1,674 @@
+{
+  "status": "passed",
+  "config": {
+    "seed": 20261025,
+    "process_name": "VLLM:Engine",
+    "max_vram_gib": 16,
+    "epochs": 100,
+    "patience": 20,
+    "imgsz": 640,
+    "full_batch": 8,
+    "few_batch": 4,
+    "trials": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "few_shot_images": 20,
+    "model": "models/yolo11n.pt",
+    "score_floor": 0.01,
+    "max_det": 50,
+    "diagnostic_confidence": 0.25,
+    "policy": "YOLO best checkpoint selected only by validation, generic pretrained initialization, no test tuning. Full205 and few20 budgets reported separately. Follow-up test exploratory because BCCD test previously inspected. No demo migration."
+  },
+  "training": {
+    "full205": {
+      "case": "full205",
+      "train_images": 205,
+      "max_epochs": 100,
+      "epochs_completed": 54,
+      "checkpoint": "runs/improve23/full205/fit/weights/best.pt",
+      "checkpoint_sha256": "7504f9fd728ac50bfd0eeeec9925bcf3ad7d4d140faa274cb116fe9d124feb8d",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.9148073196411133,
+        "peak_reserved_gib": 2.466796875,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial0": {
+      "case": "few20_trial0",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial0/fit/weights/best.pt",
+      "checkpoint_sha256": "e6e46a3498e5961231c9db7f172497f349876d01ac990dcc4dc3f27a57eb1efa",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial1": {
+      "case": "few20_trial1",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial1/fit/weights/best.pt",
+      "checkpoint_sha256": "ca043515d2bc4f7320114f9519e6f85020626f57ff4de199a75c5b61c897957d",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial2": {
+      "case": "few20_trial2",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial2/fit/weights/best.pt",
+      "checkpoint_sha256": "750ea171de42ca337674ecd240f2cbb2cafe1beeeb01425fc06fbf95e3ce8aec",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial3": {
+      "case": "few20_trial3",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial3/fit/weights/best.pt",
+      "checkpoint_sha256": "ad98b6ca519a1cf9fac02da84f9e404e8a8fefc0b3def4309531d7d43f4de047",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial4": {
+      "case": "few20_trial4",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 91,
+      "checkpoint": "runs/improve23/few20_trial4/fit/weights/best.pt",
+      "checkpoint_sha256": "21147e0e74dd6b3ced39b9bce2cd822114dd5d05551a86912fec037f81917a08",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    }
+  },
+  "comparison": {
+    "val": {
+      "few20_epoch15_final": {
+        "ap50": {
+          "mean": 0.6302832641822039,
+          "sd": 0.10811781198253209
+        },
+        "ap_50_95": {
+          "mean": 0.3438235796395962,
+          "sd": 0.059848138397542
+        },
+        "tp_conf025_iou05": {
+          "mean": 44.8,
+          "sd": 22.521101216414795
+        },
+        "fp_conf025_iou05": {
+          "mean": 45.6,
+          "sd": 46.773924359625845
+        },
+        "fn_conf025_iou05": {
+          "mean": 42.2,
+          "sd": 22.521101216414795
+        }
+      },
+      "few20_long_best_validation": {
+        "ap50": {
+          "mean": 0.9930330441973962,
+          "sd": 0.00356961657697274
+        },
+        "ap_50_95": {
+          "mean": 0.7507215141072726,
+          "sd": 0.03060362200713352
+        },
+        "tp_conf025_iou05": {
+          "mean": 86.6,
+          "sd": 0.8944271909999159
+        },
+        "fp_conf025_iou05": {
+          "mean": 4.6,
+          "sd": 2.073644135332772
+        },
+        "fn_conf025_iou05": {
+          "mean": 0.4,
+          "sd": 0.8944271909999161
+        }
+      },
+      "full205_long_best_validation": {
+        "ap50": {
+          "mean": 0.9936993699369934,
+          "sd": null
+        },
+        "ap_50_95": {
+          "mean": 0.7850442632473859,
+          "sd": null
+        },
+        "tp_conf025_iou05": {
+          "mean": 87.0,
+          "sd": null
+        },
+        "fp_conf025_iou05": {
+          "mean": 1.0,
+          "sd": null
+        },
+        "fn_conf025_iou05": {
+          "mean": 0.0,
+          "sd": null
+        }
+      }
+    },
+    "test": {
+      "few20_epoch15_final": {
+        "ap50": {
+          "mean": 0.6187028530552168,
+          "sd": 0.09169674784703732
+        },
+        "ap_50_95": {
+          "mean": 0.32670021614209527,
+          "sd": 0.06998451091207095
+        },
+        "tp_conf025_iou05": {
+          "mean": 33.2,
+          "sd": 19.227584351654787
+        },
+        "fp_conf025_iou05": {
+          "mean": 32.6,
+          "sd": 31.61961416589393
+        },
+        "fn_conf025_iou05": {
+          "mean": 37.8,
+          "sd": 19.227584351654787
+        }
+      },
+      "few20_long_best_validation": {
+        "ap50": {
+          "mean": 0.9666299211846319,
+          "sd": 0.006280326830521947
+        },
+        "ap_50_95": {
+          "mean": 0.7139361971083009,
+          "sd": 0.017479260293345754
+        },
+        "tp_conf025_iou05": {
+          "mean": 70.8,
+          "sd": 0.4472135954999579
+        },
+        "fp_conf025_iou05": {
+          "mean": 10.6,
+          "sd": 2.6076809620810595
+        },
+        "fn_conf025_iou05": {
+          "mean": 0.2,
+          "sd": 0.447213595499958
+        }
+      },
+      "full205_long_best_validation": {
+        "ap50": {
+          "mean": 0.9847685769630703,
+          "sd": null
+        },
+        "ap_50_95": {
+          "mean": 0.7540400809248938,
+          "sd": null
+        },
+        "tp_conf025_iou05": {
+          "mean": 71.0,
+          "sd": null
+        },
+        "fp_conf025_iou05": {
+          "mean": 9.0,
+          "sd": null
+        },
+        "fn_conf025_iou05": {
+          "mean": 0.0,
+          "sd": null
+        }
+      }
+    }
+  },
+  "per_case_metrics": [
+    {
+      "case": "full205",
+      "split": "val",
+      "shots_per_class": 205,
+      "ap_50_95": 0.7850442632473859,
+      "ap50": 0.9936993699369934,
+      "tp_conf025_iou05": 87,
+      "fp_conf025_iou05": 1,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 108
+    },
+    {
+      "case": "full205",
+      "split": "test",
+      "shots_per_class": 205,
+      "ap_50_95": 0.7540400809248938,
+      "ap50": 0.9847685769630703,
+      "tp_conf025_iou05": 71,
+      "fp_conf025_iou05": 9,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 100
+    },
+    {
+      "case": "few20_trial0",
+      "split": "val",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7208951537914894,
+      "ap50": 0.9895770452033648,
+      "tp_conf025_iou05": 85,
+      "fp_conf025_iou05": 4,
+      "fn_conf025_iou05": 2,
+      "raw_predictions": 195
+    },
+    {
+      "case": "few20_trial0",
+      "split": "test",
+      "shots_per_class": 20,
+      "ap_50_95": 0.686221610164257,
+      "ap50": 0.9707874087650471,
+      "tp_conf025_iou05": 71,
+      "fp_conf025_iou05": 10,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 157
+    },
+    {
+      "case": "few20_trial1",
+      "split": "val",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7195652864366797,
+      "ap50": 0.9916741674167414,
+      "tp_conf025_iou05": 87,
+      "fp_conf025_iou05": 5,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 302
+    },
+    {
+      "case": "few20_trial1",
+      "split": "test",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7147572727931575,
+      "ap50": 0.9635336944457136,
+      "tp_conf025_iou05": 71,
+      "fp_conf025_iou05": 12,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 239
+    },
+    {
+      "case": "few20_trial2",
+      "split": "val",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7531301466777285,
+      "ap50": 0.9902146384298822,
+      "tp_conf025_iou05": 87,
+      "fp_conf025_iou05": 8,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 305
+    },
+    {
+      "case": "few20_trial2",
+      "split": "test",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7150439482263748,
+      "ap50": 0.9739449147598529,
+      "tp_conf025_iou05": 71,
+      "fp_conf025_iou05": 14,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 233
+    },
+    {
+      "case": "few20_trial3",
+      "split": "val",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7890845259183175,
+      "ap50": 0.9966246624662464,
+      "tp_conf025_iou05": 87,
+      "fp_conf025_iou05": 3,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 142
+    },
+    {
+      "case": "few20_trial3",
+      "split": "test",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7345636050016724,
+      "ap50": 0.9578424055734372,
+      "tp_conf025_iou05": 70,
+      "fp_conf025_iou05": 10,
+      "fn_conf025_iou05": 1,
+      "raw_predictions": 126
+    },
+    {
+      "case": "few20_trial4",
+      "split": "val",
+      "shots_per_class": 20,
+      "ap_50_95": 0.770932457712148,
+      "ap50": 0.9970747074707468,
+      "tp_conf025_iou05": 87,
+      "fp_conf025_iou05": 3,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 289
+    },
+    {
+      "case": "few20_trial4",
+      "split": "test",
+      "shots_per_class": 20,
+      "ap_50_95": 0.7190945493560427,
+      "ap50": 0.9670411823791079,
+      "tp_conf025_iou05": 71,
+      "fp_conf025_iou05": 7,
+      "fn_conf025_iou05": 0,
+      "raw_predictions": 240
+    }
+  ],
+  "memory": [
+    {
+      "case": "full205",
+      "action": "fit",
+      "peak_process_memory_mib": 3228,
+      "samples": 112,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "full205",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial0",
+      "action": "fit",
+      "peak_process_memory_mib": 2050,
+      "samples": 105,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial0",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial0",
+      "action": "reference",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial1",
+      "action": "fit",
+      "peak_process_memory_mib": 2050,
+      "samples": 104,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial1",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial1",
+      "action": "reference",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial2",
+      "action": "fit",
+      "peak_process_memory_mib": 2050,
+      "samples": 100,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial2",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial2",
+      "action": "reference",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial3",
+      "action": "fit",
+      "peak_process_memory_mib": 2050,
+      "samples": 100,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial3",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial3",
+      "action": "reference",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial4",
+      "action": "fit",
+      "peak_process_memory_mib": 1984,
+      "samples": 92,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial4",
+      "action": "test",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "case": "few20_trial4",
+      "action": "reference",
+      "peak_process_memory_mib": 722,
+      "samples": 4,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    }
+  ],
+  "test_scope": "exploratory_followup_previously_inspected_BCCD_test",
+  "test_used_for_selection": false,
+  "selection": {
+    "full205": {
+      "case": "full205",
+      "train_images": 205,
+      "max_epochs": 100,
+      "epochs_completed": 54,
+      "checkpoint": "runs/improve23/full205/fit/weights/best.pt",
+      "checkpoint_sha256": "7504f9fd728ac50bfd0eeeec9925bcf3ad7d4d140faa274cb116fe9d124feb8d",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.9148073196411133,
+        "peak_reserved_gib": 2.466796875,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial0": {
+      "case": "few20_trial0",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial0/fit/weights/best.pt",
+      "checkpoint_sha256": "e6e46a3498e5961231c9db7f172497f349876d01ac990dcc4dc3f27a57eb1efa",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial1": {
+      "case": "few20_trial1",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial1/fit/weights/best.pt",
+      "checkpoint_sha256": "ca043515d2bc4f7320114f9519e6f85020626f57ff4de199a75c5b61c897957d",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial2": {
+      "case": "few20_trial2",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial2/fit/weights/best.pt",
+      "checkpoint_sha256": "750ea171de42ca337674ecd240f2cbb2cafe1beeeb01425fc06fbf95e3ce8aec",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial3": {
+      "case": "few20_trial3",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 100,
+      "checkpoint": "runs/improve23/few20_trial3/fit/weights/best.pt",
+      "checkpoint_sha256": "ad98b6ca519a1cf9fac02da84f9e404e8a8fefc0b3def4309531d7d43f4de047",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    },
+    "few20_trial4": {
+      "case": "few20_trial4",
+      "train_images": 20,
+      "max_epochs": 100,
+      "epochs_completed": 91,
+      "checkpoint": "runs/improve23/few20_trial4/fit/weights/best.pt",
+      "checkpoint_sha256": "21147e0e74dd6b3ced39b9bce2cd822114dd5d05551a86912fec037f81917a08",
+      "selection": "best_validation_fitness_only",
+      "test_used_for_selection": false,
+      "memory": {
+        "device": "NVIDIA H200",
+        "peak_allocated_gib": 1.0135860443115234,
+        "peak_reserved_gib": 1.31640625,
+        "allocator_limit_gib": 16
+      }
+    }
+  },
+  "limitations": [
+    "Full205 uses more target labels and is not a fair K-shot comparator.",
+    "Longer few-shot also selects best validation checkpoint, unlike old fixed final15; improvements cannot be attributed to epoch count alone.",
+    "Five few-shot trials; full205 is one seed. No patient IDs for BCCD.",
+    "BCCD detects WBC, not malignant cells. Test previously inspected, so follow-up test is exploratory."
+  ]
+}

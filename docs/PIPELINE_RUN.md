@@ -1,12 +1,10 @@
 # Chạy pipeline trên GPU server
 
-Thư mục triển khai: `/home/thinhnd39/yolo_fewshot` trên SSH host `gpu-x-lab`.
-Thông tin kết nối và token chỉ nằm trong SSH config của máy người dùng, không nằm trong mã nguồn.
 
 ## Chuẩn bị
 
 ```bash
-cd /home/thinhnd39/yolo_fewshot
+cd /path/to/yolo_fewshot
 python3 -m venv --system-site-packages .venv
 .venv/bin/python -m pip install -r requirements-models.txt
 .venv/bin/python scripts/download_data.py

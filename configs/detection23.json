@@ -1,0 +1,22 @@
+{
+  "process_name": "VLLM:Engine",
+  "max_vram_gib": 16,
+  "seed": 20261025,
+  "upstream_commit": "9cab390fbe78b3bc8d62c224411dce1c71056cf9",
+  "trials": [0, 1, 2, 3, 4],
+  "shots": [1, 5, 10, 20],
+  "query_split": "bccd_test",
+  "query_images": null,
+  "short_side": 480,
+  "max_side": 640,
+  "proposal_limit": 100,
+  "detections_per_image": 50,
+  "score_threshold": 0.01,
+  "checkpoint": "models/devit/vits_0089999.pth",
+  "yolo_epochs": 15,
+  "yolo_image_size": 640,
+  "yolo_batch": 4,
+  "yolo_val_during_training": false,
+  "yolo_checkpoint": "last",
+  "policy": "Freeze before BCCD test inference. Same canonical train support and test query, five paired support trials. No test threshold/HP selection. Final15 YOLO as week28; retain full-supervision baseline separately. No demo migration."
+}

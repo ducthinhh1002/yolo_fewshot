@@ -1,6 +1,5 @@
 # Kết quả kiểm tra pipeline trên server
 
-Host: `ssh-x-lab-0`. Thư mục: `/home/thinhnd39/yolo_fewshot`.
 
 ## Dữ liệu
 

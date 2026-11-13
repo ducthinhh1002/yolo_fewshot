@@ -1,0 +1,17 @@
+{
+  "seed": 20261025,
+  "process_name": "VLLM:Engine",
+  "max_vram_gib": 16,
+  "epochs": 100,
+  "patience": 20,
+  "imgsz": 640,
+  "full_batch": 8,
+  "few_batch": 4,
+  "trials": [0, 1, 2, 3, 4],
+  "few_shot_images": 20,
+  "model": "models/yolo11n.pt",
+  "score_floor": 0.01,
+  "max_det": 50,
+  "diagnostic_confidence": 0.25,
+  "policy": "YOLO best checkpoint selected only by validation, generic pretrained initialization, no test tuning. Full205 and few20 budgets reported separately. Follow-up test exploratory because BCCD test previously inspected. No demo migration."
+}

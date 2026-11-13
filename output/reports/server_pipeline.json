@@ -1,7 +1,6 @@
 {
-  "host": "ssh-x-lab-0",
   "python": "3.13.15",
-  "root": "/home/thinhnd39/yolo_fewshot",
+  "root": "",
   "config": {
     "seed": 20261025,
     "process_name": "VLLM:Engine",
@@ -189,8 +188,6 @@
     "Pillow": "12.3.0"
   },
   "runtime": {
-    "pid": 1978469,
-    "process_title": "VLLM:Engine",
-    "linux_comm": "VLLM:Engine"
+    "process_title": "VLLM:Engine"
   }
 }

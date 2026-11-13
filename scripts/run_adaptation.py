@@ -85,17 +85,19 @@ def experiment(c,out):
     block.attention.v_proj = LoRALinear(block.attention.v_proj,c['lora_rank'],c['lora_alpha'])
     trainable = [p for p in block.parameters() if p.requires_grad]
     initial = {name:p.detach().clone() for name,p in block.named_parameters() if p.requires_grad}
-    token = {split:torch.from_numpy(np.load(out/f'{split}_tokens.npy')).cuda() for split in ['train','val']}
-    base = {split:np.load(ROOT/c['baseline']/f'cnmc_{split}_features.npz') for split in ['train','val']}
-    cache_info = json.loads((out/'cache.json').read_text())
+    cache_dir = ROOT/c.get('cache_directory',c['output'])
+    token = {split:torch.from_numpy(np.load(cache_dir/(c.get('query_token_file','val_tokens.npy') if split=='val' else 'train_tokens.npy'))).cuda() for split in ['train','val']}
+    base = {split:np.load(ROOT/c['baseline']/(c.get('query_feature_file','cnmc_val_features.npz') if split=='val' else 'cnmc_train_features.npz')) for split in ['train','val']}
+    cache_info = json.loads((cache_dir/'cache.json').read_text())
     for split in ['train','val']:
         ids = base[split]['sample_ids'].tolist()
         if ids != cache_info[split]['sample_ids']: raise ValueError('Cached token IDs differ from features')
-        digest = hashlib.sha256((ROOT/f'data/splits/cnmc_{split}.csv').read_bytes()).hexdigest()
+        manifest=c.get('query_manifest','data/splits/cnmc_val.csv') if split=='val' else 'data/splits/cnmc_train.csv'
+        digest = hashlib.sha256((ROOT/manifest).read_bytes()).hexdigest()
         if cache_info[split]['manifest_sha256'] != digest: raise ValueError('Stale token cache')
     index = {str(s):i for i,s in enumerate(base['train']['sample_ids'])}
     raw = torch.from_numpy(base['train']['features']).cuda()
-    aug = torch.from_numpy(np.load(out/'train_augmented_features.npy')).cuda()
+    aug = torch.from_numpy(np.load(cache_dir/'train_augmented_features.npy')).cuda()
     query = torch.from_numpy(base['val']['features']).cuda()
     labels = base['val']['labels']
     records, all_scores = [], {m:[] for m in ['baseline','head_only','protonet','lora']}
@@ -180,16 +182,17 @@ def experiment(c,out):
             result['paired_macro_f1_delta_mean'] = float(np.mean(delta))
             result['paired_win_fraction'] = float(np.mean(np.asarray(delta)>0))
             summary[name][k] = result
-    save_json(out/'comparison.json',{'summary':summary,'trials':c['trials'],'query':'cnmc_val','test_used':False,'lora_trainable_adapter_parameters':sum(p.numel() for p in trainable),'lora_head_parameters':768,'memory':gpu_stats(),'config':c})
+    save_json(out/'comparison.json',{'summary':summary,'trials':c['trials'],'query':c.get('query_name','cnmc_val'),'test_used':c.get('test_used',False),'lora_trainable_adapter_parameters':sum(p.numel() for p in trainable),'lora_head_parameters':768,'memory':gpu_stats(),'config':c})
 
 
 def main():
     import setproctitle
-    parser = argparse.ArgumentParser(); parser.add_argument('--stage',choices=['all','cache','experiment'],default='all'); args=parser.parse_args()
-    c = json.loads((ROOT/'configs/adaptation.json').read_text())
+    parser = argparse.ArgumentParser(); parser.add_argument('--stage',choices=['all','cache','experiment'],default='all'); parser.add_argument('--config',default='configs/adaptation.json'); args=parser.parse_args()
+    c = json.loads((ROOT/args.config).read_text())
     setproctitle.setproctitle(c['process_name'])
     gpu_budget(c)
     out=ROOT/c['output']; out.mkdir(parents=True,exist_ok=True)
+    save_json(out/'run_config.json',c)
     audit(out)
     for name,fn in [('cache',cache),('experiment',experiment)]:
         if args.stage in ['all',name]:

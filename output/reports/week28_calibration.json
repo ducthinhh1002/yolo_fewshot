@@ -1,0 +1,424 @@
+{
+  "records": [
+    {
+      "method": "baseline",
+      "shots_per_class": 1,
+      "temperature": 20.0,
+      "threshold": 0.49999999999999994,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.45526349153608203,
+        "macro_f1_sd": 0.09737805623786665,
+        "brier": 0.24987431673237448,
+        "nll": 0.6929016942804497
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.45526349153608203,
+        "macro_f1_sd": 0.09737805623786665,
+        "brier": 0.2499666158206101,
+        "nll": 0.6930804120689202
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.45526349153608203,
+        "macro_f1_sd": 0.09737805623786665,
+        "brier": 0.2499666158206101,
+        "nll": 0.6930804120689202
+      }
+    },
+    {
+      "method": "baseline",
+      "shots_per_class": 5,
+      "temperature": 0.07836542688315398,
+      "threshold": 0.4499999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5326845251648253,
+        "macro_f1_sd": 0.08498143047504605,
+        "brier": 0.24909931917744094,
+        "nll": 0.691345303782256
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5326845251648253,
+        "macro_f1_sd": 0.08498143047504605,
+        "brier": 0.24615487141396755,
+        "nll": 0.6855487545020993
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5318835466686012,
+        "macro_f1_sd": 0.09040080290190194,
+        "brier": 0.24615487141396755,
+        "nll": 0.6855487545020993
+      }
+    },
+    {
+      "method": "baseline",
+      "shots_per_class": 10,
+      "temperature": 0.05,
+      "threshold": 0.4599999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5702119755644479,
+        "macro_f1_sd": 0.07918961335646729,
+        "brier": 0.2490279908420673,
+        "nll": 0.6912029155059715
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5702119755644479,
+        "macro_f1_sd": 0.07918961335646729,
+        "brier": 0.23988638458560774,
+        "nll": 0.672541338648204
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5805994189250087,
+        "macro_f1_sd": 0.08370357482975284,
+        "brier": 0.23988638458560774,
+        "nll": 0.672541338648204
+      }
+    },
+    {
+      "method": "baseline",
+      "shots_per_class": 20,
+      "temperature": 0.05,
+      "threshold": 0.4649999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.6066299392169922,
+        "macro_f1_sd": 0.06151074700519836,
+        "brier": 0.24894176737291393,
+        "nll": 0.6910305622380368
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.6066299392169922,
+        "macro_f1_sd": 0.06151074700519836,
+        "brier": 0.23470090342682765,
+        "nll": 0.6619400969174324
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.6188093505871718,
+        "macro_f1_sd": 0.07349738593418283,
+        "brier": 0.23470090342682765,
+        "nll": 0.6619400969174324
+      }
+    },
+    {
+      "method": "head_only",
+      "shots_per_class": 1,
+      "temperature": 20.0,
+      "threshold": 0.4799999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.45383282994427376,
+        "macro_f1_sd": 0.09644647806555358,
+        "brier": 0.3491595401579642,
+        "nll": 1.1373626088331728
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.45383282994427376,
+        "macro_f1_sd": 0.09644647806555358,
+        "brier": 0.249816747397047,
+        "nll": 0.6927851413655829
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.47214980388810884,
+        "macro_f1_sd": 0.09202465732645153,
+        "brier": 0.249816747397047,
+        "nll": 0.6927851413655829
+      }
+    },
+    {
+      "method": "head_only",
+      "shots_per_class": 5,
+      "temperature": 2.8533858187665553,
+      "threshold": 0.44499999999999995,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5538775060958302,
+        "macro_f1_sd": 0.07772801881409645,
+        "brier": 0.26322971025816855,
+        "nll": 0.7409694301731499
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5538775060958302,
+        "macro_f1_sd": 0.07772801881409645,
+        "brier": 0.24253480716642156,
+        "nll": 0.6780399296288269
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5541802113755189,
+        "macro_f1_sd": 0.08140668606765673,
+        "brier": 0.24253480716642156,
+        "nll": 0.6780399296288269
+      }
+    },
+    {
+      "method": "head_only",
+      "shots_per_class": 10,
+      "temperature": 1.567308537663079,
+      "threshold": 0.4149999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5982825605616912,
+        "macro_f1_sd": 0.067118690204127,
+        "brier": 0.2380906897081129,
+        "nll": 0.6743794828486251
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5982825605616912,
+        "macro_f1_sd": 0.067118690204127,
+        "brier": 0.23289988089897457,
+        "nll": 0.6582417697238756
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5869824905466328,
+        "macro_f1_sd": 0.07190942947761467,
+        "brier": 0.23289988089897457,
+        "nll": 0.6582417697238756
+      }
+    },
+    {
+      "method": "head_only",
+      "shots_per_class": 20,
+      "temperature": 1.1615863496415422,
+      "threshold": 0.39499999999999996,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.6400265390343752,
+        "macro_f1_sd": 0.05341442522513728,
+        "brier": 0.21805266944738305,
+        "nll": 0.6265274724864285
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.6400265390343752,
+        "macro_f1_sd": 0.05341442522513728,
+        "brier": 0.2180189515513071,
+        "nll": 0.6259878794986838
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.6204727056284634,
+        "macro_f1_sd": 0.06583399500088294,
+        "brier": 0.2180189515513071,
+        "nll": 0.6259878794986838
+      }
+    },
+    {
+      "method": "protonet",
+      "shots_per_class": 1,
+      "temperature": 20.0,
+      "threshold": 0.42999999999999994,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.45720880125413044,
+        "macro_f1_sd": 0.0968940506387752,
+        "brier": 0.42979849151997723,
+        "nll": 2.6713239487127716
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.45720880125413044,
+        "macro_f1_sd": 0.0968940506387752,
+        "brier": 0.25307380830384907,
+        "nll": 0.6995777982156638
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.47703892284484484,
+        "macro_f1_sd": 0.09204285333965466,
+        "brier": 0.25307380830384907,
+        "nll": 0.6995777982156638
+      }
+    },
+    {
+      "method": "protonet",
+      "shots_per_class": 5,
+      "temperature": 3.5722163027442537,
+      "threshold": 0.4799999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5477879131749952,
+        "macro_f1_sd": 0.08245237867837363,
+        "brier": 0.2705508809332199,
+        "nll": 0.7906235637375142
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5477879131749952,
+        "macro_f1_sd": 0.08245237867837363,
+        "brier": 0.24343081873209257,
+        "nll": 0.6803500266668515
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5544466863479088,
+        "macro_f1_sd": 0.08553743577295711,
+        "brier": 0.24343081873209257,
+        "nll": 0.6803500266668515
+      }
+    },
+    {
+      "method": "protonet",
+      "shots_per_class": 10,
+      "temperature": 2.2792042644459602,
+      "threshold": 0.43499999999999994,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5910228532548252,
+        "macro_f1_sd": 0.07271748874646179,
+        "brier": 0.25011504069565943,
+        "nll": 0.7205758768804739
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5910228532548252,
+        "macro_f1_sd": 0.07271748874646179,
+        "brier": 0.23562747617897906,
+        "nll": 0.6641756774243651
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5801940590243673,
+        "macro_f1_sd": 0.08773131694796121,
+        "brier": 0.23562747617897906,
+        "nll": 0.6641756774243651
+      }
+    },
+    {
+      "method": "protonet",
+      "shots_per_class": 20,
+      "temperature": 1.567308537663079,
+      "threshold": 0.39499999999999996,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.6305534729137926,
+        "macro_f1_sd": 0.05452050974618655,
+        "brier": 0.22745761653018,
+        "nll": 0.6562413497448923
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.6305534729137926,
+        "macro_f1_sd": 0.05452050974618655,
+        "brier": 0.22267962432583432,
+        "nll": 0.6366745824877672
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.615113748831279,
+        "macro_f1_sd": 0.07136442698628215,
+        "brier": 0.22267962432583432,
+        "nll": 0.6366745824877672
+      }
+    },
+    {
+      "method": "lora",
+      "shots_per_class": 1,
+      "temperature": 20.0,
+      "threshold": 0.4499999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.45364897563242235,
+        "macro_f1_sd": 0.09299140674018715,
+        "brier": 0.40969300608648385,
+        "nll": 1.9021878250065176
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.45364897563242235,
+        "macro_f1_sd": 0.09299140674018715,
+        "brier": 0.25117690445735896,
+        "nll": 0.6955582368140352
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.47073968991541276,
+        "macro_f1_sd": 0.08828655881427318,
+        "brier": 0.25117690445735896,
+        "nll": 0.6955582368140352
+      }
+    },
+    {
+      "method": "lora",
+      "shots_per_class": 5,
+      "temperature": 7.009216863860872,
+      "threshold": 0.43999999999999995,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5538928892627873,
+        "macro_f1_sd": 0.07288483129729116,
+        "brier": 0.32022642796721684,
+        "nll": 1.0761181312641965
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5538928892627873,
+        "macro_f1_sd": 0.07288483129729116,
+        "brier": 0.24253016426986282,
+        "nll": 0.6780010748601096
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5533946452193029,
+        "macro_f1_sd": 0.07652826828697024,
+        "brier": 0.24253016426986282,
+        "nll": 0.6780010748601096
+      }
+    },
+    {
+      "method": "lora",
+      "shots_per_class": 10,
+      "temperature": 3.5722163027442537,
+      "threshold": 0.4149999999999999,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.5935812552445743,
+        "macro_f1_sd": 0.06167501134572109,
+        "brier": 0.27846306684258076,
+        "nll": 0.868981077361537
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.5935812552445743,
+        "macro_f1_sd": 0.06167501134572109,
+        "brier": 0.23421750938273636,
+        "nll": 0.6609279210812126
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.5833764901159457,
+        "macro_f1_sd": 0.06700430593842294,
+        "brier": 0.23421750938273636,
+        "nll": 0.6609279210812126
+      }
+    },
+    {
+      "method": "lora",
+      "shots_per_class": 20,
+      "temperature": 2.4564560522315806,
+      "threshold": 0.38499999999999995,
+      "selection_trials": 50,
+      "evaluation_trials": 250,
+      "raw": {
+        "macro_f1_mean": 0.6325734699634254,
+        "macro_f1_sd": 0.0518502052053217,
+        "brier": 0.2408391162658539,
+        "nll": 0.7221085148857842
+      },
+      "temperature_only": {
+        "macro_f1_mean": 0.6325734699634254,
+        "macro_f1_sd": 0.0518502052053217,
+        "brier": 0.22017385683800433,
+        "nll": 0.6305699788398919
+      },
+      "selected_threshold": {
+        "macro_f1_mean": 0.6095213174510871,
+        "macro_f1_sd": 0.061935526176975626,
+        "brier": 0.22017385683800433,
+        "nll": 0.6305699788398919
+      }
+    }
+  ],
+  "test_used": false,
+  "selection": "First 50 support trials and selection patients only",
+  "evaluation": "Other 250 support trials and disjoint validation patients",
+  "limitation": "Development resplit of previously inspected validation. No final generalization claim; cells/trials not independent patients."
+}

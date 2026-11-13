@@ -9,7 +9,7 @@
 
 ## Môi trường riêng trên server
 
-Thư mục `/home/thinhnd39/yolo_fewshot`. GPU H200; `VLLM:Engine`; allocator 16 GiB. Không chạy trên local.
+Thư mục ``. GPU H200; `VLLM:Engine`; allocator 16 GiB. Không chạy trên local.
 
 ```bash
 bash scripts/setup_devit.sh

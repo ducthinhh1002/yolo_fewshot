@@ -1,5 +1,4 @@
 {
-  "host": "ssh-x-lab-0",
   "config": {
     "seed": 20261025,
     "process_name": "VLLM:Engine",
@@ -217,7 +216,7 @@
     "train_images": 205,
     "validation_images": 87,
     "max_epochs": 50,
-    "best_checkpoint": "/home/thinhnd39/yolo_fewshot/runs/baseline_v1/yolo/train/weights/best.pt",
+    "best_checkpoint": "runs/baseline_v1/yolo/train/weights/best.pt",
     "checkpoint_sha256": "93346bf2a594cf8725c58da72735ef3b35c1aac9ec683e400046044b080c03d9",
     "validation": {
       "metrics/precision(B)": 0.9445004292212451,

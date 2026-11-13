@@ -23,11 +23,13 @@ from bloodcells.data import read_manifest
 
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser(); parser.add_argument('--config',default='configs/devit_smoke.json'); args=parser.parse_args()
     import setproctitle
     from detectron2.config import get_cfg
     from detectron2.modeling import build_model
     from lib.categories import SEEN_CLS_DICT,ALL_CLS_DICT
-    c=json.loads((ROOT/'configs/devit_smoke.json').read_text())
+    c=json.loads((ROOT/args.config).read_text())
     setproctitle.setproctitle(c['process_name']); gpu_budget(c); torch.manual_seed(c['seed'])
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=VENDOR,text=True).strip()
     if commit!=c['upstream_commit']: raise ValueError('Wrong upstream revision')
@@ -64,7 +66,8 @@ def main():
         boxes={}
         for row in csv.DictReader(stream): boxes.setdefault(row['sample_id'],[]).append([float(row[k]) for k in ['xmin','ymin','xmax','ymax']])
     train={r['sample_id']:r for r in read_manifest('data/splits/bccd_train.csv')}
-    query=read_manifest(f'data/splits/{c["query_split"]}.csv')[:c['query_images']]
+    query=read_manifest(f'data/splits/{c["query_split"]}.csv')
+    if c['query_images'] is not None: query=query[:c['query_images']]
     with (ROOT/'data/episodes/detection.jsonl').open() as stream: episodes=[json.loads(line) for line in stream if json.loads(line)['trial']==c['trial']]
     def image_tensor(row):
         with Image.open(ROOT/row['path']) as image: array=np.asarray(image.convert('RGB')).copy()
@@ -111,7 +114,7 @@ def main():
                 results.append({'sample_id':row['sample_id'],'boxes_xyxy':xyxy.tolist(),'scores':scores.tolist(),'all_classes_detections':len(prediction)})
         records.append({'shots_per_class':k,'support_ids':episode['support_ids'],'annotated_wbc_boxes':k,'prototype':token.cpu().tolist(),'query_ids':[r['sample_id'] for r in query],'results':results,'seconds':time.monotonic()-begin})
         print(f'DE-ViT {k}-shot: {len(results)} validation images, {sum(len(r["scores"]) for r in results)} WBC predictions',flush=True)
-    save_json(out/'result.json',{'status':'passed','upstream_commit':commit,'checkpoint_sha256':hashlib.sha256((ROOT/c['checkpoint']).read_bytes()).hexdigest(),'missing_learned_parameters':missing,'config':c,'records':records,'memory':gpu_stats(),'test_used':False,'auxiliary_reference_classes':80,'reference_classes_output_filtered':True,'environment':{p:importlib.metadata.version(p) for p in ['torch','torchvision','numpy','timm','Pillow']}})
+    save_json(out/'result.json',{'status':'passed','upstream_commit':commit,'checkpoint_sha256':hashlib.sha256((ROOT/c['checkpoint']).read_bytes()).hexdigest(),'missing_learned_parameters':missing,'config':c,'records':records,'memory':gpu_stats(),'test_used':c['query_split']=='bccd_test','auxiliary_reference_classes':80,'reference_classes_output_filtered':True,'environment':{p:importlib.metadata.version(p) for p in ['torch','torchvision','numpy','timm','Pillow']}})
     print('Actual DE-ViT smoke test passed',flush=True)
 
 

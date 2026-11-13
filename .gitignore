@@ -8,3 +8,9 @@ models/
 .cache/
 vendor/
 .venv-devit/
+*.pem
+config.txt
+*.key
+.env
+.env.*
+.venv*/

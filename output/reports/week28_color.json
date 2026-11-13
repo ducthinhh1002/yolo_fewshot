@@ -1,0 +1,186 @@
+{
+  "records": [
+    {
+      "mode": "original",
+      "shots_per_class": 1,
+      "selection": {
+        "mean": 0.4440268700527865,
+        "sd": 0.177847645590213,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.45526349153608203,
+        "sd": 0.09737805623786665,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "original",
+      "shots_per_class": 5,
+      "selection": {
+        "mean": 0.5432612734356284,
+        "sd": 0.13425261097081462,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.5326838046928133,
+        "sd": 0.08498671068577211,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "original",
+      "shots_per_class": 10,
+      "selection": {
+        "mean": 0.6198387751050723,
+        "sd": 0.1113115986542025,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.570206241467634,
+        "sd": 0.0791909583629164,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "original",
+      "shots_per_class": 20,
+      "selection": {
+        "mean": 0.6436711054022984,
+        "sd": 0.09288266109314898,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.6066335821009718,
+        "sd": 0.0615180607199681,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "grayscale",
+      "shots_per_class": 1,
+      "selection": {
+        "mean": 0.45152191488820526,
+        "sd": 0.16702642133935822,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.45859570159146806,
+        "sd": 0.09761033142669837,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "grayscale",
+      "shots_per_class": 5,
+      "selection": {
+        "mean": 0.5205772533083638,
+        "sd": 0.12875383246420968,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.5386036967953328,
+        "sd": 0.0855989858558693,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "grayscale",
+      "shots_per_class": 10,
+      "selection": {
+        "mean": 0.5918687737871636,
+        "sd": 0.11237037110329773,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.5762228891822114,
+        "sd": 0.07907036156462884,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "grayscale",
+      "shots_per_class": 20,
+      "selection": {
+        "mean": 0.6092594428416014,
+        "sd": 0.0932780161773083,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.6131639197510038,
+        "sd": 0.06333578176559897,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "gray_world_foreground",
+      "shots_per_class": 1,
+      "selection": {
+        "mean": 0.4516501821425816,
+        "sd": 0.1804856318794544,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.463937044996247,
+        "sd": 0.10146339126232559,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "gray_world_foreground",
+      "shots_per_class": 5,
+      "selection": {
+        "mean": 0.5495685427021053,
+        "sd": 0.13123865100941542,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.5404499393334378,
+        "sd": 0.08400841902298982,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "gray_world_foreground",
+      "shots_per_class": 10,
+      "selection": {
+        "mean": 0.6319020309257898,
+        "sd": 0.10764131359284856,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.5783472778151789,
+        "sd": 0.07528845873229202,
+        "trials": 250
+      }
+    },
+    {
+      "mode": "gray_world_foreground",
+      "shots_per_class": 20,
+      "selection": {
+        "mean": 0.6602760933807184,
+        "sd": 0.08574045210230559,
+        "trials": 50
+      },
+      "evaluation": {
+        "mean": 0.6132954390523301,
+        "sd": 0.05622634865306569,
+        "trials": 250
+      }
+    }
+  ],
+  "selected_mode_per_shot": {
+    "1": "gray_world_foreground",
+    "5": "gray_world_foreground",
+    "10": "gray_world_foreground",
+    "20": "gray_world_foreground"
+  },
+  "memory": {
+    "device": "NVIDIA H200",
+    "peak_allocated_gib": 0.19885873794555664,
+    "peak_reserved_gib": 0.240234375,
+    "allocator_limit_gib": 16
+  },
+  "test_used": false,
+  "scope": "Frozen DINOv2 cosine prototype only. Deterministic per-image transforms; no stain-reference fitting or claim of clinical stain normalization. Selection first50 trials/selection patients; evaluation other250/disjoint patients."
+}

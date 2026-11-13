@@ -10,11 +10,17 @@ from scripts.run_smoke import save_json
 
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--directory',default='runs/devit_smoke');args=parser.parse_args()
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
-    p=ROOT/'runs/devit_smoke';data=json.loads((p/'result.json').read_text())
+    p=ROOT/args.directory;data=json.loads((p/'result.json').read_text())
     query=data['records'][0]['query_ids']; lookup={s:i+1 for i,s in enumerate(query)}
-    with (ROOT/'data/splits/bccd_val.csv').open() as stream: rows={r['sample_id']:r for r in csv.DictReader(stream)}
+    query_split=data.get('config',{}).get('query_split','bccd_val')
+    with (ROOT/f'data/splits/{query_split}.csv').open() as stream: rows={r['sample_id']:r for r in csv.DictReader(stream)}
+    limit=data.get('config',{}).get('query_images')
+    expected_ids=list(rows)[:limit] if limit is not None else list(rows)
+    if query!=expected_ids:raise ValueError('Queries do not match configured split/order/limit')
     with (ROOT/'data/manifests/bccd_boxes.csv').open() as stream: boxes=[r for r in csv.DictReader(stream) if r['sample_id'] in lookup]
     gt={'info':{},'images':[{'id':lookup[s],'width':int(rows[s]['width']),'height':int(rows[s]['height'])} for s in query],'categories':[{'id':1,'name':'WBC'}],'annotations':[]}
     expected={s:[] for s in query}
@@ -39,7 +45,7 @@ def main():
             ap,ap50=float(e.stats[0]),float(e.stats[1])
         else: ap=ap50=0.
         output.append({'shots_per_class':record['shots_per_class'],'ap_50_95':ap,'ap50':ap50,'tp_conf025_iou05':tp,'fp_conf025_iou05':fp,'fn_conf025_iou05':fn,'raw_predictions':len(detections)})
-    save_json(p/'evaluation.json',{'query_split':'validation_only','images':len(query),'ground_truth_wbc_boxes':len(boxes),'pilot_not_benchmark':True,'results':output})
+    save_json(p/'evaluation.json',{'query_split':query_split,'images':len(query),'ground_truth_wbc_boxes':len(boxes),'pilot_not_benchmark':True,'results':output})
     print(json.dumps(output,indent=2))
 
 

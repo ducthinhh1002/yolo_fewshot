@@ -5,7 +5,7 @@ Phần tuần pipeline đã hoàn thành khi audit dữ liệu, các DataLoader,
 ## Chạy trên server
 
 ```bash
-cd /home/thinhnd39/yolo_fewshot
+cd /path/to/yolo_fewshot
 CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 .venv/bin/python scripts/run_baseline.py
 ```
 
@@ -25,7 +25,7 @@ YOLO ở đây dùng đầy đủ annotation detection. Không coi nó có cùng
 
 ## Đầu ra
 
-Trong `/home/thinhnd39/yolo_fewshot/runs/baseline_v1/`:
+Trong `runs/baseline_v1/`:
 
 - `features.json`, `cnmc_train_features.npz`, `cnmc_val_features.npz`: đặc trưng toàn bộ train/val cùng sample IDs và nhãn.
 - `prototype_validation_trials.csv`, `prototype.json`: kết quả validation ghép cặp theo số shot.
