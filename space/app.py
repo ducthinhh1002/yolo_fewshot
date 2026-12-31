@@ -12,6 +12,7 @@ never served: this process only answers the fixed routes below. The local demo p
 
 To run the same service on a machine that already has the weights (no download, optional GPU):
     set MODEL_REPO=  &  set WEIGHTS_DIR=.  &  set DEVICE=cuda  &  python space/app.py
+Set THREADS to limit the CPU threads on a shared machine.
 Set DEMO_KEY to require that key (header X-Demo-Key) on every /api/ call except /api/health.
 """
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -75,7 +76,7 @@ def load():
         from huggingface_hub import snapshot_download
         if MODEL_REPO:  # empty: the weights are already in WEIGHTS_DIR
             snapshot_download(MODEL_REPO, allow_patterns=FILES, local_dir=WEIGHTS, token=os.environ.get('HF_TOKEN'))
-        torch.set_num_threads(max(1, os.cpu_count() or 1))
+        torch.set_num_threads(int(os.environ.get('THREADS') or os.cpu_count() or 1))
         from bloodcells.local_demo import LocalEngine
         state['engine'] = LocalEngine(weights=WEIGHTS, device=os.environ.get('DEVICE', 'cpu'), offline=False)
         state['status'] = 'ready'

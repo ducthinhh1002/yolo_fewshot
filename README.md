@@ -264,27 +264,27 @@ Hậu tố `23`, `week21`, `week28` được giữ theo các lượt experiment 
 
 ## Prototype và heatmap
 
-Trang demo chạy trên máy người dùng, còn mô hình chạy ở dịch vụ đặt trên Hugging Face (`space/`). Khi bấm phân tích, trang gửi ảnh tới dịch vụ đó và hiển thị kết quả trả về. Máy chạy demo không cần weight, không cần GPU và không cần cài PyTorch. Weight không nằm trong repo này và không được phát hành: dịch vụ nạp chúng từ một repo model private.
+Chạy demo trên máy bất kỳ có Git và Python 3.8 trở lên:
 
-```powershell
-python scripts\serve_local_demo.py    # trang tiếng Việt, http://127.0.0.1:7860
-python scripts\serve_web_demo.py      # trang tiếng Anh, http://127.0.0.1:7870
+```bash
+git clone https://github.com/ducthinhh1002/yolo_fewshot.git ; python yolo_fewshot/scripts/serve_web_demo.py
 ```
 
-Ở trang tiếng Anh, thêm `?example=cnmc-all`, `cnmc-normal`, `aml-lyt`, `aml-myo` hoặc `bccd-smear` vào URL để tự phân tích ví dụ đó khi mở trang. Ảnh tải lên được gửi tới dịch vụ để phân tích và không được lưu.
+Chương trình tự mở trang http://127.0.0.1:7870. Không cần weight, GPU hay cài thêm gói nào. Trang tiếng Việt: `scripts/serve_local_demo.py` (http://127.0.0.1:7860). Hai trang có chung tuỳ chọn `--key`, `--port`, `--no-browser` và `--model-url`.
 
-Dịch vụ mô hình (`space/app.py`) có hai cách đặt, cả hai đều do chủ dự án kiểm soát:
+Trang demo chạy trên máy người dùng, còn mô hình chạy ở dịch vụ do chủ dự án kiểm soát (`space/app.py`). Khi bấm phân tích, trang gửi ảnh tới dịch vụ và hiển thị kết quả trả về; ảnh không được lưu. Weight không nằm trong repo này và không được phát hành. Tắt dịch vụ hoặc đổi khoá là demo ở máy khác ngừng chạy.
 
+Ở trang tiếng Anh, thêm `?example=cnmc-all`, `cnmc-normal`, `aml-lyt`, `aml-myo` hoặc `bccd-smear` vào URL để tự phân tích ví dụ đó khi mở trang.
+
+Dành cho chủ dự án, dịch vụ mô hình có thể đặt ở:
+
+- **Máy chủ riêng** (cách đang dùng): `python space/deploy.py --dry-run <thư mục>` gom mã, build bằng `Dockerfile` trong đó, gắn thư mục weight vào `/weights` với `MODEL_REPO=`, `WEIGHTS_DIR=/weights`, `DEMO_KEY`, và `THREADS` để giới hạn CPU.
 - **Hugging Face Space** (Docker): `space/deploy.py` đưa mã lên, Space tải weight lúc khởi động bằng secret `HF_TOKEN`.
-- **Máy của chủ dự án**: chạy dịch vụ bằng weight có sẵn, đặt khoá truy cập, rồi mở một đường hầm ra Internet. Tắt dịch vụ hoặc đổi khoá là demo ở máy khác ngừng chạy.
+- **Máy cá nhân có weight**, qua một đường hầm:
 
 ```powershell
-# Máy chủ dự án (có weight): dịch vụ mô hình + khoá, rồi đường hầm (in ra một địa chỉ https://....trycloudflare.com)
 $env:DEMO_KEY="<khoá tự đặt>"; $env:MODEL_REPO=""; $env:WEIGHTS_DIR="."; $env:DEVICE="cuda"; $env:PORT="7861"; .venv\Scripts\python space\app.py
-cloudflared tunnel --url http://localhost:7861
-
-# Máy khác (chỉ cần Python và mã nguồn này)
-python scripts\serve_web_demo.py --model-url https://<địa chỉ được cấp> --key <khoá>
+cloudflared tunnel --url http://localhost:7861     # rồi chạy trang demo với --model-url https://<địa chỉ in ra>
 ```
 
 Prototype hỗ trợ ảnh một tế bào và ảnh nhiều tế bào; mỗi tế bào trả nhãn, xác suất bất thường, độ tin cậy, cảnh báo khi kích thước nằm ngoài phạm vi lúc huấn luyện, và heatmap Integrated Gradients. Độ tin cậy được đo trên C-NMC và quá tự tin trên bệnh nhân mới (xem `docs/DEMO_CONFIDENCE_HEATMAP.md`). Dự án phục vụ nghiên cứu hỗ trợ sàng lọc, không dùng để chẩn đoán.

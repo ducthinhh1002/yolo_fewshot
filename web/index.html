@@ -91,7 +91,7 @@ footer{max-width:1240px;margin:8px auto 30px;padding:0 24px;font-size:12px;color
       <h1>Few-shot Blood Cancer Cell Screening</h1>
       <p>YOLO11n white-cell detection · DINOv2 with LoRA, ProtoNet or a cosine prototype · Integrated-Gradients heatmaps</p>
     </div>
-    <div class="status"><span class="dot" id="dot"></span><span id="health">Connecting to the model on Hugging Face…</span></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="health">Connecting to the model service…</span></div>
   </div>
   <div class="bar"></div>
 </header>
@@ -138,7 +138,7 @@ footer{max-width:1240px;margin:8px auto 30px;padding:0 24px;font-size:12px;color
     </div>
   </section>
 </main>
-<footer>Research prototype for the USTH group project “Few-shot Learning in Blood Cancer Cell Detection”. Not a medical device; do not use for diagnosis. Images are sent to the model service (<span id="where">Hugging Face</span>) for analysis and are not stored.</footer>
+<footer>Research prototype for the USTH group project “Few-shot Learning in Blood Cancer Cell Detection”. Not a medical device; do not use for diagnosis. Images are sent to the model service (<span id="where">run by the project owner</span>) for analysis and are not stored.</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -191,12 +191,12 @@ async function loadExamples(){
 }
 
 async function health(){
-  // The model runs on Hugging Face; this page only sends the image and shows the answer.
-  let text = 'Model on Hugging Face not reachable (it may be waking up)';
+  // The model runs on the model service; this page only sends the image and shows the answer.
+  let text = 'Model service not reachable';
   try {
     const r = await fetch('/api/health');
     const d = r.ok ? await r.json() : {};
-    const where = d.host || 'Hugging Face';  // a test service on this computer reports itself
+    const where = d.host || 'the model service';
     $('where').textContent = where;
     if (d.status === 'ready') { $('dot').classList.add('ready'); $('health').textContent = 'Model ready on ' + where; return; }
     if (d.status === 'loading') text = 'Model is loading on ' + where + '…';

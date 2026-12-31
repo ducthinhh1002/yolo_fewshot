@@ -1,4 +1,4 @@
-"""Vietnamese demo page served on this computer; the model runs on the model service (Hugging Face or the owner's machine).
+"""Vietnamese demo page served on this computer; the model runs on the project's model service.
 
     python scripts/serve_local_demo.py        then open http://127.0.0.1:7860
 
