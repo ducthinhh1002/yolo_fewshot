@@ -91,7 +91,7 @@ footer{max-width:1240px;margin:8px auto 30px;padding:0 24px;font-size:12px;color
       <h1>Few-shot Blood Cancer Cell Screening</h1>
       <p>YOLO11n white-cell detection · DINOv2 with LoRA, ProtoNet or a cosine prototype · Integrated-Gradients heatmaps</p>
     </div>
-    <div class="status"><span class="dot" id="dot"></span><span id="health">Connecting to the GPU server…</span></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="health">Connecting to the model on Hugging Face…</span></div>
   </div>
   <div class="bar"></div>
 </header>
@@ -138,7 +138,7 @@ footer{max-width:1240px;margin:8px auto 30px;padding:0 24px;font-size:12px;color
     </div>
   </section>
 </main>
-<footer>Research prototype for the USTH group project “Few-shot Learning in Blood Cancer Cell Detection”. Not a medical device; do not use for diagnosis. Images are processed on this computer only.</footer>
+<footer>Research prototype for the USTH group project “Few-shot Learning in Blood Cancer Cell Detection”. Not a medical device; do not use for diagnosis. Images are sent to the model service (<span id="where">Hugging Face</span>) for analysis and are not stored.</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -172,6 +172,7 @@ function clearExamples(){ for (const x of document.querySelectorAll('.ex')) x.cl
 
 async function loadExamples(){
   const list = await (await fetch('/api/examples')).json();
+  if (!Array.isArray(list)) { $('msg').className = 'msg err'; $('msg').textContent = list.error || 'Examples are not available.'; return; }
   for (const item of list) {
     const b = document.createElement('button');
     b.className = 'ex';
@@ -190,11 +191,19 @@ async function loadExamples(){
 }
 
 async function health(){
+  // The model runs on Hugging Face; this page only sends the image and shows the answer.
+  let text = 'Model on Hugging Face not reachable (it may be waking up)';
   try {
     const r = await fetch('/api/health');
-    if (r.ok) { $('dot').classList.add('ready'); $('health').textContent = 'Models loaded on the local GPU'; return; }
+    const d = r.ok ? await r.json() : {};
+    const where = d.host || 'Hugging Face';  // a test service on this computer reports itself
+    $('where').textContent = where;
+    if (d.status === 'ready') { $('dot').classList.add('ready'); $('health').textContent = 'Model ready on ' + where; return; }
+    if (d.status === 'loading') text = 'Model is loading on ' + where + '…';
+    if (d.status === 'error') text = 'Model failed to load on ' + where;
   } catch (e) {}
-  $('health').textContent = 'Server not reachable';
+  $('health').textContent = text;
+  setTimeout(health, 8000);
 }
 
 const pct = v => (100*v).toFixed(1) + '%';
@@ -255,7 +264,7 @@ $('run').onclick = async () => {
   if (!chosen) return;
   $('run').disabled = true; $('msg').className = 'msg'; $('msg').textContent = '';
   $('result').hidden = true; $('empty').hidden = false;
-  $('empty').innerHTML = '<div class="spinner"></div><p>Analysing on the GPU…</p>';
+  $('empty').innerHTML = '<div class="spinner"></div><p>Sending the image to the model…</p>';
   try {
     const r = await fetch('/api/analyze?mode=' + mode + '&method=' + $('method').value, {method:'POST', body:chosen});
     const d = await r.json();

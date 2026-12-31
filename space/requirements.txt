@@ -1,0 +1,6 @@
+transformers==5.21.1
+ultralytics==8.4.192
+huggingface_hub>=0.34
+numpy
+pillow
+matplotlib

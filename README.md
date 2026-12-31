@@ -264,16 +264,27 @@ Hậu tố `23`, `week21`, `week28` được giữ theo các lượt experiment 
 
 ## Prototype và heatmap
 
-Chạy trên GPU local (Windows), sau `scripts/run_local_crosssource.py --stage all`:
+Trang demo chạy trên máy người dùng, còn mô hình chạy ở dịch vụ đặt trên Hugging Face (`space/`). Khi bấm phân tích, trang gửi ảnh tới dịch vụ đó và hiển thị kết quả trả về. Máy chạy demo không cần weight, không cần GPU và không cần cài PyTorch. Weight không nằm trong repo này và không được phát hành: dịch vụ nạp chúng từ một repo model private.
 
 ```powershell
-.venv\Scripts\python scripts\serve_local_demo.py
+python scripts\serve_local_demo.py    # trang tiếng Việt, http://127.0.0.1:7860
+python scripts\serve_web_demo.py      # trang tiếng Anh, http://127.0.0.1:7870
 ```
 
-Bản web tiếng Anh, màu USTH, cùng model (http://127.0.0.1:7870). Thêm `?example=cnmc-all`, `cnmc-normal`, `aml-lyt`, `aml-myo` hoặc `bccd-smear` vào URL để tự phân tích ví dụ đó khi mở trang:
+Ở trang tiếng Anh, thêm `?example=cnmc-all`, `cnmc-normal`, `aml-lyt`, `aml-myo` hoặc `bccd-smear` vào URL để tự phân tích ví dụ đó khi mở trang. Ảnh tải lên được gửi tới dịch vụ để phân tích và không được lưu.
+
+Dịch vụ mô hình (`space/app.py`) có hai cách đặt, cả hai đều do chủ dự án kiểm soát:
+
+- **Hugging Face Space** (Docker): `space/deploy.py` đưa mã lên, Space tải weight lúc khởi động bằng secret `HF_TOKEN`.
+- **Máy của chủ dự án**: chạy dịch vụ bằng weight có sẵn, đặt khoá truy cập, rồi mở một đường hầm ra Internet. Tắt dịch vụ hoặc đổi khoá là demo ở máy khác ngừng chạy.
 
 ```powershell
-.venv\Scripts\python scripts\serve_web_demo.py
+# Máy chủ dự án (có weight): dịch vụ mô hình + khoá, rồi đường hầm (in ra một địa chỉ https://....trycloudflare.com)
+$env:DEMO_KEY="<khoá tự đặt>"; $env:MODEL_REPO=""; $env:WEIGHTS_DIR="."; $env:DEVICE="cuda"; $env:PORT="7861"; .venv\Scripts\python space\app.py
+cloudflared tunnel --url http://localhost:7861
+
+# Máy khác (chỉ cần Python và mã nguồn này)
+python scripts\serve_web_demo.py --model-url https://<địa chỉ được cấp> --key <khoá>
 ```
 
 Prototype hỗ trợ ảnh một tế bào và ảnh nhiều tế bào; mỗi tế bào trả nhãn, xác suất bất thường, độ tin cậy, cảnh báo khi kích thước nằm ngoài phạm vi lúc huấn luyện, và heatmap Integrated Gradients. Độ tin cậy được đo trên C-NMC và quá tự tin trên bệnh nhân mới (xem `docs/DEMO_CONFIDENCE_HEATMAP.md`). Dự án phục vụ nghiên cứu hỗ trợ sàng lọc, không dùng để chẩn đoán.

@@ -1,4 +1,13 @@
-"""Prototype inference on the checkpoints trained locally by run_local_crosssource.py."""
+"""Prototype inference engine: DINOv2 with LoRA, ProtoNet or a cosine prototype, the YOLO WBC detector and
+Integrated-Gradients heatmaps. Runs on a GPU or on CPU.
+
+Weights are read from `weights`, which has the layout of the model repository on Hugging Face
+(runs/local_crosssource/..., models/improve23_full_best.pt). The hosted demo (space/app.py) is the only place that
+loads them; the scripts in this repository call that service.
+"""
+import base64
+import copy
+import io
 import json
 from pathlib import Path
 
@@ -8,15 +17,12 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from bloodcells.adaptation import EpisodicProjection, proto_logits
+from bloodcells.adaptation import EpisodicProjection, LoRALinear, proto_logits
 from bloodcells.data import read_manifest, classification_tensor
-from bloodcells.demo import png_base64
 from bloodcells.segment import isolate_cell
 from bloodcells.stain import normalize_reinhard
-from scripts.run_full_classification import install_lora, class_centers
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / 'runs/local_crosssource'
 CELL_WARNING = ('Nguyên mẫu nghiên cứu, không dùng để chẩn đoán. Trên bệnh nhân mới (C-NMC preliminary test), '
                 'LoRA báo độ tin cậy trung bình 78% nhưng chỉ đúng 70%: mô hình phụ thuộc nhiều vào kích thước tế bào.')
 SMEAR_WARNING = ('Chỉ minh họa tích hợp. Phân loại bệnh trên ảnh nhiều tế bào chưa được kiểm chứng: '
@@ -24,16 +30,40 @@ SMEAR_WARNING = ('Chỉ minh họa tích hợp. Phân loại bệnh trên ảnh 
 IG_STEPS = 16
 
 
+def png_base64(image):
+    stream = io.BytesIO()
+    image.save(stream, format='PNG')
+    return 'data:image/png;base64,' + base64.b64encode(stream.getvalue()).decode()
+
+
+def install_lora(model, config):
+    """Copies of the last blocks with LoRA on the query and value projections (as in run_full_classification.py)."""
+    blocks = nn.ModuleList(copy.deepcopy(list(model.encoder.layer[-config['lora_blocks']:])))
+    blocks.requires_grad_(False)
+    for block in blocks:
+        attention = block.attention
+        attention.q_proj = LoRALinear(attention.q_proj, config['lora_rank'], config['lora_alpha'])
+        attention.v_proj = LoRALinear(attention.v_proj, config['lora_rank'], config['lora_alpha'])
+    return blocks
+
+
+def class_centers(features, labels):
+    return F.normalize(torch.stack([features[labels == label].mean(0) for label in [0, 1]]), dim=-1)
+
+
 class LocalEngine:
-    def __init__(self, arm='reinhard_aug', seed=20261115):
+    def __init__(self, arm='reinhard_aug', seed=20261115, weights=ROOT, device=None, offline=True):
         from transformers import AutoModel, AutoImageProcessor
         from ultralytics import YOLO
+        weights = Path(weights)
+        RUN = weights / 'runs/local_crosssource'
+        self.device = device = torch.device(device or ('cuda' if torch.cuda.is_available() else 'cpu'))
         config = json.loads((ROOT / 'configs/full_classification.json').read_text(encoding='utf-8'))
-        kwargs = {'revision': config['revision'], 'local_files_only': True}
+        kwargs = {'revision': config['revision'], 'local_files_only': offline}
         self.processor = AutoImageProcessor.from_pretrained(config['model'], **kwargs)
 
         def backbone():
-            return AutoModel.from_pretrained(config['model'], attn_implementation='sdpa', **kwargs).cuda().eval().requires_grad_(False)
+            return AutoModel.from_pretrained(config['model'], attn_implementation='sdpa', **kwargs).to(device).eval().requires_grad_(False)
 
         self.plain, self.adapted = backbone(), backbone()
         self.reference = json.loads((RUN / 'reference.json').read_text(encoding='utf-8'))
@@ -44,10 +74,10 @@ class LocalEngine:
         self.area_range = calibration['training_cell_area']
 
         def checkpoint(method):
-            return torch.load(RUN / 'models' / arm / str(seed) / method / 'best.pt', map_location='cuda', weights_only=True)
+            return torch.load(RUN / 'models' / arm / str(seed) / method / 'best.pt', map_location=device, weights_only=True)
 
         state = checkpoint('lora')
-        blocks, _ = install_lora(self.adapted, config)
+        blocks = install_lora(self.adapted, config)
         with torch.no_grad():
             for name, parameter in blocks.named_parameters():
                 if name in state['adapters']:
@@ -56,18 +86,20 @@ class LocalEngine:
         for offset, block in enumerate(blocks):
             self.adapted.encoder.layer[first + offset] = block
         self.adapted.eval().requires_grad_(False)
-        self.head = nn.Linear(384, 2).cuda().requires_grad_(False)
+        self.head = nn.Linear(384, 2).to(device).requires_grad_(False)
         self.head.load_state_dict(state['head'])
 
-        self.projection = EpisodicProjection(hidden=config['projection_hidden']).cuda().eval().requires_grad_(False)
+        self.projection = EpisodicProjection(hidden=config['projection_hidden']).to(device).eval().requires_grad_(False)
         self.projection.load_state_dict(checkpoint('protonet')['projection'])
-        views = torch.from_numpy(np.load(RUN / 'cache/reinhard/train_features.npy')).cuda()
+        views = torch.from_numpy(np.load(RUN / 'cache/reinhard/train_features.npy')).to(device)
         self.train = views[:, 0]
-        self.labels = torch.tensor([int(r['label']) for r in read_manifest('data/splits/cnmc_train.csv')], device='cuda')
+        saved = RUN / 'cache/reinhard/train_labels.npy'  # same order as the C-NMC training manifest
+        labels = np.load(saved) if saved.exists() else [int(r['label']) for r in read_manifest('data/splits/cnmc_train.csv')]
+        self.labels = torch.as_tensor(np.asarray(labels), device=device)
         self.centres = class_centers(F.normalize(views.mean(1), dim=-1), self.labels)
-        self.detector = YOLO(str(ROOT / 'models/improve23_full_best.pt'))
+        self.detector = YOLO(str(weights / 'models/improve23_full_best.pt'))
         self.black = classification_tensor(Image.new('RGB', (8, 8)), mean=self.processor.image_mean,
-                                           std=self.processor.image_std)[None].cuda()
+                                           std=self.processor.image_std)[None].to(device)
 
     def logits(self, x, method):
         model = self.adapted if method == 'lora' else self.plain
@@ -91,7 +123,7 @@ class LocalEngine:
     def heatmap(self, x, method, label, image):
         """Integrated Gradients from an all-black image: background pixels get exactly zero."""
         baseline = self.black.expand_as(x)
-        alphas = (torch.arange(IG_STEPS, device='cuda') + .5).view(-1, 1, 1, 1) / IG_STEPS
+        alphas = (torch.arange(IG_STEPS, device=self.device) + .5).view(-1, 1, 1, 1) / IG_STEPS
         path = (baseline + alphas * (x - baseline)).requires_grad_(True)
         with torch.enable_grad():
             gradient = torch.autograd.grad(self.logits(path, method)[:, label].sum(), path)[0]
@@ -112,7 +144,7 @@ class LocalEngine:
         image = image.convert('RGB')
         prepared = self.prepare(image)
         area = float((np.asarray(prepared).max(-1) > 15).mean())
-        x = classification_tensor(prepared, mean=self.processor.image_mean, std=self.processor.image_std)[None].cuda()
+        x = classification_tensor(prepared, mean=self.processor.image_mean, std=self.processor.image_std)[None].to(self.device)
         with torch.inference_mode():
             logits = self.logits(x, method)[0].float()
         raw = float(logits.softmax(-1)[1])
@@ -138,7 +170,8 @@ class LocalEngine:
             image.thumbnail((1600, 1600))
         if mode == 'cell':
             return {'mode': mode, 'original': png_base64(image), 'cells': [self.classify(image, method)], 'warning': CELL_WARNING}
-        found = self.detector.predict(image, conf=.25, max_det=10, imgsz=640, device=0, verbose=False)[0].boxes
+        found = self.detector.predict(image, conf=.25, max_det=10, imgsz=640, device=0 if self.device.type == 'cuda' else 'cpu',
+                                      verbose=False)[0].boxes
         annotated, cells = image.copy(), []
         draw = ImageDraw.Draw(annotated)
         for number, (box, score) in enumerate(zip(found.xyxy.cpu().tolist(), found.conf.cpu().tolist()), 1):
