@@ -1,0 +1,15 @@
+<section id="adaptation">
+<div class="head">
+<p class="eyebrow">Result 6 · Few-label adaptation</p>
+<h2>Twenty labelled cells from the new source fix most of it</h2>
+</div>
+<div class="row">
+<div class="card rise" style="--i:0;"><p class="mid">61.5%</p><p class="label"><b>0 AML labels.</b> Source model only.</p></div>
+<div class="card rise" style="--i:1;"><p class="mid">77.6%</p><p class="label"><b>5 per class.</b> Logistic regression on DINOv2 features.</p></div>
+<div class="card red rise" style="--i:2;"><p class="mid">88.3%</p><p class="label"><b>20 per class.</b> Above the size-only control (75.2%).</p></div>
+<div class="card rise" style="--i:3;"><p class="mid">92.0%</p><p class="label"><b>50 per class.</b> Specificity 92.4%.</p></div>
+</div>
+<p class="small">Macro-F1 on a fixed half of AML, 300 support trials, settings fixed in advance. AML has no patient IDs, so support and query cells may share a patient: these numbers may be optimistic.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>This is the few-shot story the project set out to tell. The frozen features already separate myeloblasts from lymphocytes; what fails is transfer without target labels. Labelling 20 to 50 cells from each new microscope before use is a cheap and effective deployment recipe.</aside>
+</section>

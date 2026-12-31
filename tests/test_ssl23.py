@@ -37,23 +37,23 @@ class SSLMechanics(unittest.TestCase):
 @unittest.skipUnless((ROOT/'runs/ssl23/training_summary.json').exists(),'SSL run not complete')
 class SSLArtifacts(unittest.TestCase):
     def test_unlabeled_budget_full_backbone_and_coverage(self):
-        p=ROOT/'runs/ssl23';summary=json.loads((p/'training_summary.json').read_text())
+        p=ROOT/'runs/ssl23';summary=json.loads((p/'training_summary.json').read_text(encoding='utf-8'))
         self.assertFalse(summary['labels_used_for_ssl']);self.assertFalse(summary['test_or_external_used'])
         self.assertEqual(summary['unique_unlabeled_images'],3455);self.assertEqual(summary['epochs'],10)
         self.assertGreater(summary['student_trainable_parameters'],20_000_000)
         self.assertGreater(summary['sampled_backbone_parameter_change_max_abs'],0)
         self.assertFalse(summary['teacher_parameters_require_grad'])
-        for row in json.loads((p/'unlabeled_train.json').read_text()):self.assertEqual(set(row),{'sample_id','path','sha256'})
+        for row in json.loads((p/'unlabeled_train.json').read_text(encoding='utf-8')):self.assertEqual(set(row),{'sample_id','path','sha256'})
         import csv
         with (ROOT/'data/splits/cnmc_train.csv').open() as stream:expected={r['sample_id'] for r in csv.DictReader(stream)}
-        self.assertEqual({r['sample_id'] for r in json.loads((p/'unlabeled_train.json').read_text())},expected)
+        self.assertEqual({r['sample_id'] for r in json.loads((p/'unlabeled_train.json').read_text(encoding='utf-8'))},expected)
         for r in summary['history']:
             self.assertEqual(r['unique_images'],3455);self.assertGreater(r['feature_std'],.001)
 
     def test_memory_and_checkpoint_loading_contract(self):
         p=ROOT/'runs/ssl23'
         for stage in ['smoke','train']:
-            m=json.loads((p/f'{stage}_memory.json').read_text());self.assertEqual(m['returncode'],0)
+            m=json.loads((p/f'{stage}_memory.json').read_text(encoding='utf-8'));self.assertEqual(m['returncode'],0)
             self.assertFalse(m['limit_breached']);self.assertGreater(m['samples'],0)
             self.assertLess(m['peak_process_memory_mib']*1024**2,20_000_000_000)
         for epoch in [5,10]:
@@ -62,7 +62,7 @@ class SSLArtifacts(unittest.TestCase):
     def test_validation_only_paired_episodes_and_exported_teacher_changes(self):
         import numpy as np
         import csv
-        p=ROOT/'runs/ssl23';r=json.loads((p/'validation.json').read_text())
+        p=ROOT/'runs/ssl23';r=json.loads((p/'validation.json').read_text(encoding='utf-8'))
         self.assertFalse(r['test_used']);self.assertFalse(r['external_used']);self.assertFalse(r['labels_used_for_ssl'])
         self.assertEqual(len(r['summary']),12)
         for row in r['summary']:self.assertEqual(row['trials'],300)

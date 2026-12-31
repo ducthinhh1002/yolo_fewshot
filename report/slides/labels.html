@@ -1,0 +1,25 @@
+<section id="labels">
+<div class="head">
+<p class="eyebrow">Result 2 · Label budget</p>
+<h2>Each extra label helps, but slowly</h2>
+</div>
+<div class="row" style="align-items:flex-start;">
+<div style="flex:1.2;">
+<table>
+<tr><th style="width:40%;">Labelled cells per class</th><th style="width:30%; text-align:right;">C-NMC test</th><th style="width:30%; text-align:right;">AML</th></tr>
+<tr><td>1</td><td style="text-align:right;">45.6%</td><td style="text-align:right;">51.2%</td></tr>
+<tr><td>5</td><td style="text-align:right;">54.5%</td><td style="text-align:right;">54.0%</td></tr>
+<tr><td>20</td><td style="text-align:right;">62.1%</td><td style="text-align:right;">59.2%</td></tr>
+<tr><td>100</td><td style="text-align:right;">68.2%</td><td style="text-align:right;">63.3%</td></tr>
+<tr><td>400</td><td style="text-align:right;">71.4%</td><td style="text-align:right;">70.2%</td></tr>
+</table>
+</div>
+<div class="card" style="flex:1;">
+<p class="mid">75.3%</p>
+<p class="label">Best single model with all 3,455 training cells: LoRA on the last four DINOv2 blocks (C-NMC test). Linear head 71.1%, ProtoNet 71.2% (3 seeds).</p>
+</div>
+</div>
+<p class="small">Macro-F1, linear head on frozen DINOv2, mean of 300 nested support trials. At 20 shots, head, ProtoNet and LoRA are within one point of each other.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>Going from 1 to 20 labelled cells per class adds about 16 points on C-NMC test; going from 20 to 400 adds only 9 more. With few labels, learned adapters beat the plain cosine prototype by 2 to 3 points but are close to each other. All models have high sensitivity and specificity around 55%: they over-call normal cells.</aside>
+</section>

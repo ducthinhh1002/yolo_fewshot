@@ -1,0 +1,14 @@
+<section id="detection">
+<div class="head">
+<p class="eyebrow">Result 1 · White-blood-cell detection</p>
+<h2>20 labelled images are almost as good as 205</h2>
+</div>
+<div class="row" style="flex:1;">
+<div class="card rise" style="--i:0;"><p class="num">96.7%</p><p class="label"><b>YOLO11n, 20 images.</b> Longer schedule, checkpoint chosen on validation.</p></div>
+<div class="card rise" style="--i:1;"><p class="num">98.5%</p><p class="label"><b>YOLO11n, all 205 images.</b> Full supervision reference.</p></div>
+<div class="card red rise" style="--i:2;"><p class="num">48.2%</p><p class="label"><b>DE-ViT, 20 examples.</b> Finds almost every cell but adds about 830 false boxes on red cells.</p></div>
+</div>
+<p class="small">AP50 on BCCD test (72 images, 71 cells). Long-schedule YOLO: 5 trials; DE-ViT: 30 trials. The 15-epoch YOLO baseline with the same 20 images reaches 66.3% (30 trials, range 29–92%).</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The training schedule mattered more than the number of labels: with 20 images, training up to 100 epochs and selecting on validation raised AP50 from 66.3% to 96.7%. DE-ViT, which needs no training, reaches 48%: it detects almost every white cell but also many red cells. Repeating the training on the same images changes DE-ViT by less than 0.5 points but short-schedule YOLO by more than 10, so YOLO with few images is unstable even between runs.</aside>
+</section>

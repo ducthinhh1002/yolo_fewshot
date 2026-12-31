@@ -1,0 +1,7 @@
+<section id="shortcut" class="dark" style="justify-content:center; gap:48px;">
+<p class="eyebrow">Result 4 · A shortcut</p>
+<h1 style="width:1600px;">Cell size alone scores 76.3% on AML, more than almost every deep model</h1>
+<p class="lead" style="width:1500px;">A logistic regression on four numbers describing the cell mask beats ProtoNet (73.3%) and LoRA with Reinhard (71.3%); only LoRA without colour processing passes it, by 2.5 points (78.8%). Remove absolute size and every model falls to about 50%. Myeloblasts are simply larger than lymphocytes.</p>
+<div class="footer"><div class="bar"></div><p style="color:var(--on-navy-soft);">Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno" style="color:var(--on-navy-soft);"></p></div>
+<aside>This control changes how the AML result must be read. Cell isolation restores performance, but we have no evidence that the models transfer disease morphology between sources: size explains the cross-source score. On C-NMC the models do learn more than size: without size the head still reaches 68% and LoRA 73.5% on the test set, above the size-only model (70.0%). All LoRA numbers are 3-seed means; with Reinhard, LoRA on AML ranged from 63% to 76% between seeds.</aside>
+</section>

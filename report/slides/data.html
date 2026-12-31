@@ -1,0 +1,20 @@
+<section id="data">
+<div class="head">
+<p class="eyebrow">Data and protocol</p>
+<h2>Three public datasets, one locked protocol</h2>
+</div>
+<table>
+<tr><th style="width:30%;">Dataset</th><th style="width:44%;">Role</th><th style="width:26%; text-align:right;">Images (test)</th></tr>
+<tr><td>C-NMC 2019</td><td>B-ALL vs normal cells, patient IDs</td><td style="text-align:right;">3,455 / 3,554 / 3,548</td></tr>
+<tr><td>C-NMC preliminary</td><td>Untouched hold-out, 27 new patients</td><td style="text-align:right;">1,820</td></tr>
+<tr><td>AML-Cytomorphology</td><td>Other lab and lineage: stress test</td><td style="text-align:right;">7,205</td></tr>
+<tr><td>BCCD</td><td>White-blood-cell boxes for detection</td><td style="text-align:right;">205 / 87 / 72</td></tr>
+</table>
+<div class="row">
+<div class="card"><h3>Paired trials</h3><p class="label">300 seeded support sets per K = 1, 5, 10, 20; every method sees the same cells.</p></div>
+<div class="card"><h3>Locked choices</h3><p class="label">Threshold 0.5; checkpoints chosen on validation or patient-grouped folds, then hash-locked.</p></div>
+<div class="card"><h3>Honest reuse</h3><p class="label">A test set seen before is reported as a follow-up, never as a blind test.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>C-NMC splits are patient-independent. AML changes the lab, the background and the disease lineage, so it is a stress test, not external validation of the same disease. BCCD has boxes but no disease labels, so detection and classification are evaluated separately. Metrics: macro-F1, sensitivity, specificity and AUROC for cells; COCO AP for detection.</aside>
+</section>

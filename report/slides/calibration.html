@@ -1,0 +1,17 @@
+<section id="calibration">
+<div class="head">
+<p class="eyebrow">Prototype · Confidence</p>
+<h2>The confidence is honest on familiar patients only</h2>
+</div>
+<div class="row" style="align-items:center;">
+<div class="figure" style="flex:1; height:600px;">
+<img src="/_blob/1ce106580e51ed6d83ad9d1ba8e73022" alt="Reliability diagram: on C-NMC test the curve follows the diagonal (ECE 2.1%); on new patients accuracy lies below stated confidence (ECE 10.5%)" style="width:680px; height:552px; object-fit:contain;">
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+<div class="card"><p class="mid">2.1%</p><p class="label">Calibration error on C-NMC test: stated 81.2%, correct 81.5%.</p></div>
+<div class="card red"><p class="mid">10.5%</p><p class="label">On new patients: stated 78.5%, correct 69.6%. Temperature scaling made it worse.</p></div>
+</div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>A perfectly calibrated model lies on the dashed diagonal. We tried temperature scaling fitted on validation and on validation plus test; both increased the error on new patients. So the prototype shows raw scores and a written warning with these numbers.</aside>
+</section>

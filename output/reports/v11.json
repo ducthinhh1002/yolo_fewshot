@@ -1,0 +1,943 @@
+{
+  "integrity": {
+    "images_released": 1867,
+    "images_kept": 1820,
+    "subjects_kept": 27,
+    "subject_id_overlap_with_train_val_test": 0,
+    "exact_copies_of_development_images": {
+      "cnmc_prelim:59.bmp": "cnmc_prelim:55",
+      "cnmc_prelim:385.bmp": "cnmc_prelim:55",
+      "cnmc_prelim:660.bmp": "cnmc_prelim:55",
+      "cnmc_prelim:944.bmp": "cnmc_prelim:55",
+      "cnmc_prelim:1023.bmp": "cnmc_prelim:55",
+      "cnmc_prelim:1359.bmp": "cnmc_prelim:55"
+    },
+    "excluded_subjects": [
+      "cnmc_prelim:55"
+    ],
+    "labels_read": false,
+    "rule": "Exclude every preliminary-test subject that shares an exact pixel copy with any manifest image."
+  },
+  "selection": {
+    "calibration": [
+      1.6099940794399177,
+      0.3650074799657254
+    ],
+    "threshold": 0.52,
+    "out_of_fold": {
+      "lora_view0": {
+        "macro_f1": 0.8388789558732583,
+        "positive_f1": 0.896072443929662,
+        "sensitivity": 0.9009104382807538,
+        "specificity": 0.7729658792650919,
+        "balanced_accuracy": 0.8369381587729228,
+        "auroc": 0.9009505891479846,
+        "auprc": 0.9352968376202107,
+        "tp": 4255,
+        "tn": 1767,
+        "fp": 519,
+        "fn": 468,
+        "patient_ci95": {
+          "low95": 0.7774959019308509,
+          "high95": 0.8813725823662856,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      },
+      "lora_tta": {
+        "macro_f1": 0.8531489545201011,
+        "positive_f1": 0.9063874345549738,
+        "sensitivity": 0.9163667160702943,
+        "specificity": 0.7817147856517935,
+        "balanced_accuracy": 0.8490407508610439,
+        "auroc": 0.9121449936268025,
+        "auprc": 0.9419747317458267,
+        "tp": 4328,
+        "tn": 1787,
+        "fp": 499,
+        "fn": 395,
+        "patient_ci95": {
+          "low95": 0.7926468988661147,
+          "high95": 0.8947601795507795,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      },
+      "svm": {
+        "macro_f1": 0.851223486029366,
+        "positive_f1": 0.9022732101125983,
+        "sensitivity": 0.8992165996188863,
+        "specificity": 0.8057742782152231,
+        "balanced_accuracy": 0.8524954389170547,
+        "auroc": 0.9204107929235926,
+        "auprc": 0.9460385847522914,
+        "tp": 4247,
+        "tn": 1842,
+        "fp": 444,
+        "fn": 476,
+        "patient_ci95": {
+          "low95": 0.7875577893910559,
+          "high95": 0.8943801310584911,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      },
+      "ensemble_calibrated_at_0.5": {
+        "macro_f1": 0.868259940363477,
+        "positive_f1": 0.9194410193177147,
+        "sensitivity": 0.9472792716493754,
+        "specificity": 0.7659667541557306,
+        "balanced_accuracy": 0.8566230129025529,
+        "auroc": 0.9240412278551989,
+        "auprc": 0.9483370471505861,
+        "tp": 4474,
+        "tn": 1751,
+        "fp": 535,
+        "fn": 249,
+        "patient_ci95": {
+          "low95": 0.8034221388508579,
+          "high95": 0.9102122244718115,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      },
+      "ensemble_calibrated_at_threshold": {
+        "macro_f1": 0.8701593930203694,
+        "positive_f1": 0.9198059655279183,
+        "sensitivity": 0.9434681346601737,
+        "specificity": 0.7769028871391076,
+        "balanced_accuracy": 0.8601855108996406,
+        "auroc": 0.9240412278551989,
+        "auprc": 0.9483370471505861,
+        "tp": 4456,
+        "tn": 1776,
+        "fp": 510,
+        "fn": 267,
+        "patient_ci95": {
+          "low95": 0.8073327549711339,
+          "high95": 0.9109012932195868,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      },
+      "size_only": {
+        "macro_f1": 0.7764742973122561,
+        "positive_f1": 0.8451042462613252,
+        "sensitivity": 0.8196061825111158,
+        "specificity": 0.7519685039370079,
+        "balanced_accuracy": 0.7857873432240619,
+        "auroc": 0.8467870692534384,
+        "auprc": 0.8837523771396838,
+        "tp": 3871,
+        "tn": 1719,
+        "fp": 567,
+        "fn": 852,
+        "patient_ci95": {
+          "low95": 0.7087369216951719,
+          "high95": 0.8281839722236508,
+          "replicates": 2000,
+          "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+        }
+      }
+    },
+    "folds": [
+      {
+        "train": 4221,
+        "stop": 1385,
+        "held": 1403
+      },
+      {
+        "train": 4203,
+        "stop": 1421,
+        "held": 1385
+      },
+      {
+        "train": 4185,
+        "stop": 1403,
+        "held": 1421
+      },
+      {
+        "train": 4216,
+        "stop": 1403,
+        "held": 1390
+      },
+      {
+        "train": 4196,
+        "stop": 1403,
+        "held": 1410
+      }
+    ],
+    "epochs": [
+      25,
+      8,
+      2,
+      5,
+      23
+    ]
+  },
+  "final": {
+    "threshold": 0.52,
+    "calibration": [
+      1.6099940794399177,
+      0.3650074799657254
+    ],
+    "results": {
+      "cnmc_prelim": {
+        "images": 1820,
+        "segmentation_failures": 0,
+        "results": {
+          "previous_lora (week 1, no TTA)": {
+            "macro_f1": 0.59923946045493,
+            "positive_f1": 0.796316758747698,
+            "sensitivity": 0.9223549488054608,
+            "specificity": 0.28703703703703703,
+            "balanced_accuracy": 0.6046959929212489,
+            "auroc": 0.6745130725150634,
+            "auprc": 0.7759784991587085,
+            "tp": 1081,
+            "tn": 186,
+            "fp": 462,
+            "fn": 91,
+            "patient_ci95": {
+              "low95": 0.5278270151741703,
+              "high95": 0.6473909983056204,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "previous_lora + D8 TTA": {
+            "macro_f1": 0.5977900552486188,
+            "positive_f1": 0.8,
+            "sensitivity": 0.9334470989761092,
+            "specificity": 0.2762345679012346,
+            "balanced_accuracy": 0.6048408334386719,
+            "auroc": 0.6822732324189947,
+            "auprc": 0.7806208365517877,
+            "tp": 1094,
+            "tn": 179,
+            "fp": 469,
+            "fn": 78,
+            "patient_ci95": {
+              "low95": 0.5229490673218825,
+              "high95": 0.6458370300839666,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "cv_lora_ensemble + D8 TTA": {
+            "macro_f1": 0.5336262909998866,
+            "positive_f1": 0.7970505617977528,
+            "sensitivity": 0.9684300341296929,
+            "specificity": 0.16512345679012347,
+            "balanced_accuracy": 0.5667767454599082,
+            "auroc": 0.6868311001559011,
+            "auprc": 0.7881083053100792,
+            "tp": 1135,
+            "tn": 107,
+            "fp": 541,
+            "fn": 37,
+            "patient_ci95": {
+              "low95": 0.4671084267700841,
+              "high95": 0.5830782551989718,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "multi-layer D8 SVM": {
+            "macro_f1": 0.5510758501378602,
+            "positive_f1": 0.7908309455587392,
+            "sensitivity": 0.9419795221843004,
+            "specificity": 0.2037037037037037,
+            "balanced_accuracy": 0.572841612944002,
+            "auroc": 0.6584423587409935,
+            "auprc": 0.7636486826612732,
+            "tp": 1104,
+            "tn": 132,
+            "fp": 516,
+            "fn": 68,
+            "patient_ci95": {
+              "low95": 0.4907187585611252,
+              "high95": 0.5905077136006676,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "v1.1 ensemble, threshold 0.5": {
+            "macro_f1": 0.519389619883041,
+            "positive_f1": 0.7993055555555556,
+            "sensitivity": 0.9820819112627986,
+            "specificity": 0.1404320987654321,
+            "balanced_accuracy": 0.5612570050141154,
+            "auroc": 0.6774915202460708,
+            "auprc": 0.7745517637585417,
+            "tp": 1151,
+            "tn": 91,
+            "fp": 557,
+            "fn": 21,
+            "patient_ci95": {
+              "low95": 0.45559209169792947,
+              "high95": 0.5671819686189069,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "v1.1 ensemble, selected threshold (primary)": {
+            "macro_f1": 0.5228975671562452,
+            "positive_f1": 0.799721835883171,
+            "sensitivity": 0.9812286689419796,
+            "specificity": 0.14506172839506173,
+            "balanced_accuracy": 0.5631451986685206,
+            "auroc": 0.6774915202460708,
+            "auprc": 0.7745517637585417,
+            "tp": 1150,
+            "tn": 94,
+            "fp": 554,
+            "fn": 22,
+            "patient_ci95": {
+              "low95": 0.46081522003681225,
+              "high95": 0.5684318993450667,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "size only": {
+            "macro_f1": 0.587074935268105,
+            "positive_f1": 0.7656309934790947,
+            "sensitivity": 0.8515358361774744,
+            "specificity": 0.3256172839506173,
+            "balanced_accuracy": 0.5885765600640458,
+            "auroc": 0.5891546054017612,
+            "auprc": 0.6856926217629014,
+            "tp": 998,
+            "tn": 211,
+            "fp": 437,
+            "fn": 174,
+            "patient_ci95": {
+              "low95": 0.49556331089406813,
+              "high95": 0.646802393896721,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          }
+        }
+      },
+      "cnmc_test": {
+        "images": 3548,
+        "segmentation_failures": 0,
+        "results": {
+          "previous_lora (week 1, no TTA)": {
+            "macro_f1": 0.7597291939363635,
+            "positive_f1": 0.8747855917667239,
+            "sensitivity": 0.9340659340659341,
+            "specificity": 0.5462878093492209,
+            "balanced_accuracy": 0.7401768717075775,
+            "auroc": 0.8306378416369251,
+            "auprc": 0.8955623950847758,
+            "tp": 2295,
+            "tn": 596,
+            "fp": 495,
+            "fn": 162,
+            "patient_ci95": {
+              "low95": 0.6361877776988258,
+              "high95": 0.826477148830884,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "previous_lora + D8 TTA": {
+            "macro_f1": 0.7603323171587957,
+            "positive_f1": 0.8775317054703767,
+            "sensitivity": 0.9434269434269434,
+            "specificity": 0.534372135655362,
+            "balanced_accuracy": 0.7388995395411527,
+            "auroc": 0.8343732175079563,
+            "auprc": 0.8972514505666904,
+            "tp": 2318,
+            "tn": 583,
+            "fp": 508,
+            "fn": 139,
+            "patient_ci95": {
+              "low95": 0.6290619946873767,
+              "high95": 0.8321374021215758,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "cv_lora_ensemble + D8 TTA": {
+            "macro_f1": 0.7894118823049876,
+            "positive_f1": 0.8910853449914465,
+            "sensitivity": 0.954008954008954,
+            "specificity": 0.5783684692942255,
+            "balanced_accuracy": 0.7661887116515897,
+            "auroc": 0.8444760420012483,
+            "auprc": 0.8962204934557148,
+            "tp": 2344,
+            "tn": 631,
+            "fp": 460,
+            "fn": 113,
+            "patient_ci95": {
+              "low95": 0.660820035932073,
+              "high95": 0.8642229916265131,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "multi-layer D8 SVM": {
+            "macro_f1": 0.7813568718969977,
+            "positive_f1": 0.880263923927809,
+            "sensitivity": 0.9230769230769231,
+            "specificity": 0.6076993583868011,
+            "balanced_accuracy": 0.7653881407318621,
+            "auroc": 0.845700587222127,
+            "auprc": 0.8978146467281999,
+            "tp": 2268,
+            "tn": 663,
+            "fp": 428,
+            "fn": 189,
+            "patient_ci95": {
+              "low95": 0.6501927494024742,
+              "high95": 0.8587937252318059,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "v1.1 ensemble, threshold 0.5": {
+            "macro_f1": 0.7878900943468226,
+            "positive_f1": 0.8940646130728775,
+            "sensitivity": 0.9686609686609686,
+            "specificity": 0.5536205316223648,
+            "balanced_accuracy": 0.7611407501416667,
+            "auroc": 0.8539599722001188,
+            "auprc": 0.9003426746039468,
+            "tp": 2380,
+            "tn": 604,
+            "fp": 487,
+            "fn": 77,
+            "patient_ci95": {
+              "low95": 0.658832150231825,
+              "high95": 0.8617528097131094,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "v1.1 ensemble, selected threshold (primary)": {
+            "macro_f1": 0.7899022032506756,
+            "positive_f1": 0.8941220798794273,
+            "sensitivity": 0.9658119658119658,
+            "specificity": 0.5618698441796517,
+            "balanced_accuracy": 0.7638409049958088,
+            "auroc": 0.8539599722001188,
+            "auprc": 0.9003426746039468,
+            "tp": 2373,
+            "tn": 613,
+            "fp": 478,
+            "fn": 84,
+            "patient_ci95": {
+              "low95": 0.6596915516697133,
+              "high95": 0.863546963384548,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          },
+          "size only": {
+            "macro_f1": 0.7002313234985604,
+            "positive_f1": 0.8130247798484538,
+            "sensitivity": 0.807895807895808,
+            "specificity": 0.5957836846929423,
+            "balanced_accuracy": 0.7018397462943751,
+            "auroc": 0.7694747456433982,
+            "auprc": 0.8542928524585425,
+            "tp": 1985,
+            "tn": 650,
+            "fp": 441,
+            "fn": 472,
+            "patient_ci95": {
+              "low95": 0.5675950152040914,
+              "high95": 0.795848298464402,
+              "replicates": 2000,
+              "scope": "Stratified patient bootstrap conditional on trial0 support; not joint support/patient CI."
+            }
+          }
+        }
+      },
+      "aml": {
+        "images": 7205,
+        "segmentation_failures": 0,
+        "results": {
+          "previous_lora (week 1, no TTA)": {
+            "macro_f1": 0.6957150771996947,
+            "positive_f1": 0.7506172839506173,
+            "sensitivity": 0.9767441860465116,
+            "specificity": 0.4805689611379223,
+            "balanced_accuracy": 0.7286565735922169,
+            "auroc": 0.8447428112726483,
+            "auprc": 0.7602101057101232,
+            "tp": 3192,
+            "tn": 1892,
+            "fp": 2045,
+            "fn": 76
+          },
+          "previous_lora + D8 TTA": {
+            "macro_f1": 0.6944401574441599,
+            "positive_f1": 0.7502933583665806,
+            "sensitivity": 0.9782741738066095,
+            "specificity": 0.4775209550419101,
+            "balanced_accuracy": 0.7278975644242598,
+            "auroc": 0.8509494629148376,
+            "auprc": 0.7690517826560108,
+            "tp": 3197,
+            "tn": 1880,
+            "fp": 2057,
+            "fn": 71
+          },
+          "cv_lora_ensemble + D8 TTA": {
+            "macro_f1": 0.6430191622103387,
+            "positive_f1": 0.7220454545454545,
+            "sensitivity": 0.9721542227662179,
+            "specificity": 0.4018288036576073,
+            "balanced_accuracy": 0.6869915132119127,
+            "auroc": 0.7483546316541837,
+            "auprc": 0.6482485905674383,
+            "tp": 3177,
+            "tn": 1582,
+            "fp": 2355,
+            "fn": 91
+          },
+          "multi-layer D8 SVM": {
+            "macro_f1": 0.5663493626839149,
+            "positive_f1": 0.6932245248577258,
+            "sensitivity": 0.9877600979192166,
+            "specificity": 0.28448056896113794,
+            "balanced_accuracy": 0.6361203334401773,
+            "auroc": 0.7239187024273682,
+            "auprc": 0.587617481971882,
+            "tp": 3228,
+            "tn": 1120,
+            "fp": 2817,
+            "fn": 40
+          },
+          "v1.1 ensemble, threshold 0.5": {
+            "macro_f1": 0.6088084713244937,
+            "positive_f1": 0.7113163972286374,
+            "sensitivity": 0.9895960832313342,
+            "specificity": 0.34188468376936754,
+            "balanced_accuracy": 0.6657403835003508,
+            "auroc": 0.7441486614919375,
+            "auprc": 0.6184413057288414,
+            "tp": 3234,
+            "tn": 1346,
+            "fp": 2591,
+            "fn": 34
+          },
+          "v1.1 ensemble, selected threshold (primary)": {
+            "macro_f1": 0.6170194828505227,
+            "positive_f1": 0.7146648971466489,
+            "sensitivity": 0.9886780905752754,
+            "specificity": 0.3540767081534163,
+            "balanced_accuracy": 0.6713773993643459,
+            "auroc": 0.7441486614919375,
+            "auprc": 0.6184413057288414,
+            "tp": 3231,
+            "tn": 1394,
+            "fp": 2543,
+            "fn": 37
+          },
+          "size only": {
+            "macro_f1": 0.7515352410040855,
+            "positive_f1": 0.7758816837315131,
+            "sensitivity": 0.9391064871481029,
+            "specificity": 0.6002032004064008,
+            "balanced_accuracy": 0.7696548437772519,
+            "auroc": 0.8516475368324055,
+            "auprc": 0.7863197625888118,
+            "tp": 3069,
+            "tn": 2363,
+            "fp": 1574,
+            "fn": 199
+          }
+        }
+      }
+    },
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "adaptation": {
+    "query_images": 3602,
+    "records": [
+      {
+        "method": "source v1.1 ensemble (no target labels)",
+        "shots_per_class": 0,
+        "macro_f1": {
+          "mean": 0.6152148246765137,
+          "sd": NaN
+        },
+        "sensitivity": {
+          "mean": 0.990208089351654,
+          "sd": NaN
+        },
+        "specificity": {
+          "mean": 0.35060974955558777,
+          "sd": NaN
+        }
+      },
+      {
+        "method": "source logistic regression (no target labels)",
+        "shots_per_class": 0,
+        "macro_f1": {
+          "mean": 0.6360359787940979,
+          "sd": NaN
+        },
+        "sensitivity": {
+          "mean": 0.9241126179695129,
+          "sd": NaN
+        },
+        "specificity": {
+          "mean": 0.42073169350624084,
+          "sd": NaN
+        }
+      },
+      {
+        "method": "source ensemble + threshold from target support",
+        "shots_per_class": 1,
+        "macro_f1": {
+          "mean": 0.6280872225761414,
+          "sd": 0.03744928538799286
+        },
+        "sensitivity": {
+          "mean": 0.9076601266860962,
+          "sd": 0.1802552193403244
+        },
+        "specificity": {
+          "mean": 0.4355488121509552,
+          "sd": 0.1439703106880188
+        }
+      },
+      {
+        "method": "target-only prototype",
+        "shots_per_class": 1,
+        "macro_f1": {
+          "mean": 0.6153739094734192,
+          "sd": 0.10019214451313019
+        },
+        "sensitivity": {
+          "mean": 0.6494472026824951,
+          "sd": 0.21760934591293335
+        },
+        "specificity": {
+          "mean": 0.6062551140785217,
+          "sd": 0.1261761486530304
+        }
+      },
+      {
+        "method": "target-only logistic regression",
+        "shots_per_class": 1,
+        "macro_f1": {
+          "mean": 0.6106204986572266,
+          "sd": 0.11216733604669571
+        },
+        "sensitivity": {
+          "mean": 0.5734536647796631,
+          "sd": 0.2015046328306198
+        },
+        "specificity": {
+          "mean": 0.6744173169136047,
+          "sd": 0.19380418956279755
+        }
+      },
+      {
+        "method": "source + target, L2-SP",
+        "shots_per_class": 1,
+        "macro_f1": {
+          "mean": 0.6619157195091248,
+          "sd": 0.05224369838833809
+        },
+        "sensitivity": {
+          "mean": 0.7783231735229492,
+          "sd": 0.17072120308876038
+        },
+        "specificity": {
+          "mean": 0.5813854932785034,
+          "sd": 0.13956038653850555
+        }
+      },
+      {
+        "method": "source ensemble + threshold from target support",
+        "shots_per_class": 5,
+        "macro_f1": {
+          "mean": 0.6550467014312744,
+          "sd": 0.036496084183454514
+        },
+        "sensitivity": {
+          "mean": 0.8375968933105469,
+          "sd": 0.18223725259304047
+        },
+        "specificity": {
+          "mean": 0.5258689522743225,
+          "sd": 0.13776594400405884
+        }
+      },
+      {
+        "method": "target-only prototype",
+        "shots_per_class": 5,
+        "macro_f1": {
+          "mean": 0.7301941514015198,
+          "sd": 0.05636366829276085
+        },
+        "sensitivity": {
+          "mean": 0.7906997203826904,
+          "sd": 0.08275360614061356
+        },
+        "specificity": {
+          "mean": 0.6828979849815369,
+          "sd": 0.10255446285009384
+        }
+      },
+      {
+        "method": "target-only logistic regression",
+        "shots_per_class": 5,
+        "macro_f1": {
+          "mean": 0.7758150100708008,
+          "sd": 0.05731261521577835
+        },
+        "sensitivity": {
+          "mean": 0.7709200382232666,
+          "sd": 0.09049563854932785
+        },
+        "specificity": {
+          "mean": 0.7850220799446106,
+          "sd": 0.10017997026443481
+        }
+      },
+      {
+        "method": "source + target, L2-SP",
+        "shots_per_class": 5,
+        "macro_f1": {
+          "mean": 0.745435893535614,
+          "sd": 0.04068668186664581
+        },
+        "sensitivity": {
+          "mean": 0.8087515234947205,
+          "sd": 0.09451675415039062
+        },
+        "specificity": {
+          "mean": 0.6967802047729492,
+          "sd": 0.09742630273103714
+        }
+      },
+      {
+        "method": "source ensemble + threshold from target support",
+        "shots_per_class": 10,
+        "macro_f1": {
+          "mean": 0.6733089685440063,
+          "sd": 0.023216407746076584
+        },
+        "sensitivity": {
+          "mean": 0.846346378326416,
+          "sd": 0.12037040293216705
+        },
+        "specificity": {
+          "mean": 0.5416548252105713,
+          "sd": 0.09704674035310745
+        }
+      },
+      {
+        "method": "target-only prototype",
+        "shots_per_class": 10,
+        "macro_f1": {
+          "mean": 0.7529982328414917,
+          "sd": 0.050618257373571396
+        },
+        "sensitivity": {
+          "mean": 0.8130130767822266,
+          "sd": 0.05790836364030838
+        },
+        "specificity": {
+          "mean": 0.7046951055526733,
+          "sd": 0.08728049695491791
+        }
+      },
+      {
+        "method": "target-only logistic regression",
+        "shots_per_class": 10,
+        "macro_f1": {
+          "mean": 0.8381249904632568,
+          "sd": 0.03816806152462959
+        },
+        "sensitivity": {
+          "mean": 0.829624593257904,
+          "sd": 0.06332354247570038
+        },
+        "specificity": {
+          "mean": 0.8483062982559204,
+          "sd": 0.06782083213329315
+        }
+      },
+      {
+        "method": "source + target, L2-SP",
+        "shots_per_class": 10,
+        "macro_f1": {
+          "mean": 0.7960084080696106,
+          "sd": 0.03399764373898506
+        },
+        "sensitivity": {
+          "mean": 0.8354916572570801,
+          "sd": 0.0671825110912323
+        },
+        "specificity": {
+          "mean": 0.7654184103012085,
+          "sd": 0.07790643721818924
+        }
+      },
+      {
+        "method": "source ensemble + threshold from target support",
+        "shots_per_class": 20,
+        "macro_f1": {
+          "mean": 0.6797744631767273,
+          "sd": 0.01629023440182209
+        },
+        "sensitivity": {
+          "mean": 0.8550101518630981,
+          "sd": 0.09599035978317261
+        },
+        "specificity": {
+          "mean": 0.5436246991157532,
+          "sd": 0.07665003836154938
+        }
+      },
+      {
+        "method": "target-only prototype",
+        "shots_per_class": 20,
+        "macro_f1": {
+          "mean": 0.7532970309257507,
+          "sd": 0.04517792910337448
+        },
+        "sensitivity": {
+          "mean": 0.8208832740783691,
+          "sd": 0.04121620953083038
+        },
+        "specificity": {
+          "mean": 0.6978861689567566,
+          "sd": 0.0706254243850708
+        }
+      },
+      {
+        "method": "target-only logistic regression",
+        "shots_per_class": 20,
+        "macro_f1": {
+          "mean": 0.8825840353965759,
+          "sd": 0.02393500693142414
+        },
+        "sensitivity": {
+          "mean": 0.8754650950431824,
+          "sd": 0.04295413941144943
+        },
+        "specificity": {
+          "mean": 0.8904640674591064,
+          "sd": 0.03930974751710892
+        }
+      },
+      {
+        "method": "source + target, L2-SP",
+        "shots_per_class": 20,
+        "macro_f1": {
+          "mean": 0.8304517865180969,
+          "sd": 0.02524074725806713
+        },
+        "sensitivity": {
+          "mean": 0.8597021698951721,
+          "sd": 0.05244099348783493
+        },
+        "specificity": {
+          "mean": 0.8078065514564514,
+          "sd": 0.05629526823759079
+        }
+      },
+      {
+        "method": "source ensemble + threshold from target support",
+        "shots_per_class": 50,
+        "macro_f1": {
+          "mean": 0.6858958601951599,
+          "sd": 0.00772400526329875
+        },
+        "sensitivity": {
+          "mean": 0.8517666459083557,
+          "sd": 0.07085409015417099
+        },
+        "specificity": {
+          "mean": 0.5543174147605896,
+          "sd": 0.05191845819354057
+        }
+      },
+      {
+        "method": "target-only prototype",
+        "shots_per_class": 50,
+        "macro_f1": {
+          "mean": 0.7585076093673706,
+          "sd": 0.033965080976486206
+        },
+        "sensitivity": {
+          "mean": 0.8205080032348633,
+          "sd": 0.03222622722387314
+        },
+        "specificity": {
+          "mean": 0.7074136137962341,
+          "sd": 0.04958062246441841
+        }
+      },
+      {
+        "method": "target-only logistic regression",
+        "shots_per_class": 50,
+        "macro_f1": {
+          "mean": 0.9195041060447693,
+          "sd": 0.012284286320209503
+        },
+        "sensitivity": {
+          "mean": 0.9159812331199646,
+          "sd": 0.023128166794776917
+        },
+        "specificity": {
+          "mean": 0.9236466288566589,
+          "sd": 0.019350538030266762
+        }
+      },
+      {
+        "method": "source + target, L2-SP",
+        "shots_per_class": 50,
+        "macro_f1": {
+          "mean": 0.8696679472923279,
+          "sd": 0.01455799862742424
+        },
+        "sensitivity": {
+          "mean": 0.8867055177688599,
+          "sd": 0.02467958629131317
+        },
+        "specificity": {
+          "mean": 0.8566684126853943,
+          "sd": 0.03039795719087124
+        }
+      }
+    ],
+    "limitation": "AML has no patient IDs; support and query may share patients."
+  },
+  "lock": {
+    "configs/v11_protocol.json": "83abac68056d55ad43a4c4ec54652c9618198256cbc69f5bc0a6dd660f73a938",
+    "configs/full_classification.json": "dc8c264e26ad07ad29d82c79b7b1586194b25947f0e7b3049cfcc59dde4abcc8",
+    "scripts/run_v11.py": "c571c112859449c2824c050dafad2d5f1460a99571955baba6c8ba9f7f94479d",
+    "bloodcells/segment.py": "8d0572013175450f31243662683c1ac143cd5d68aa8e241b713da38a8afc4f84",
+    "bloodcells/stain.py": "1aa517f6cca153ba42693f86d15460fda1123c0e9cfec1b1059fac6c22271508",
+    "bloodcells/data.py": "a20ead684365ac7c7ae0a406911e104e5f3f3ccceb01e030473a23a053c1ed3a",
+    "bloodcells/adaptation.py": "fa80cf6b068554077db9753439ce91b471d527c6ba69f75a47948927addd266b",
+    "runs/v11/reference.json": "09a1bdd9eb123b9d73e7738623d4b2ff070774d154e207f0a8975123f740af3a",
+    "runs/v11/selection.json": "65802f6dafc57289086141b5f0f35f87f66e95d9a7d38ddb39c194d2c7a12321",
+    "runs/v11/prelim_manifest.json": "4cf339aa0c32b86f75ffd94f472cfbec392a8dbf6b355b40ed17d64e2dfa449b",
+    "runs/v11/cv/fold0/best.pt": "7b0b52822775daea35be15f2603403707dc8c76477f91ec1bf8c83be9f55879d",
+    "runs/v11/cv/fold0/svm.pkl": "05ae509dcf874b5b529adfaf308702bfb0ec5b29dc3e86e1d2c6fc6a3f879c71",
+    "runs/v11/cv/fold1/best.pt": "a3db77785850d18458fff8769f92645858ea27327ddfc67a5bde2355de552091",
+    "runs/v11/cv/fold1/svm.pkl": "1d2b607d7f4c10889a01e2fb7bec8d04c0ebedc16b1f788c39fd497c0bc501c1",
+    "runs/v11/cv/fold2/best.pt": "e3d9ce9438635aa632b0cbf4117ffe8be5b8d1b287423b6f5fb6429e60e45fee",
+    "runs/v11/cv/fold2/svm.pkl": "2e2dc3d5dd650f57b8fdc371692686fd256eb7473fb0d82f46d6b7dee0c88ce2",
+    "runs/v11/cv/fold3/best.pt": "f3d7f0ee77bf08dfd7b5935b6dd58e3339a6d9963e2305fa00605d3acb089416",
+    "runs/v11/cv/fold3/svm.pkl": "6a4a49754ca85314b91e878c36666ecafa02d29b3efaf8921114544be2e086e1",
+    "runs/v11/cv/fold4/best.pt": "e7d6954ebdb8792fe7efbe96819496666deaee138aef3c3ea2421d0b28f717d3",
+    "runs/v11/cv/fold4/svm.pkl": "2bc92890c2cbfd5ac742080964932b5494a5dd4957fee8600cd6d5f1b332086a"
+  }
+}

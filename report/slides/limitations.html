@@ -1,0 +1,14 @@
+<section id="limitations">
+<div class="head">
+<p class="eyebrow">Limitations</p>
+<h2>How far these results can be trusted</h2>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+<div class="card"><h3>Reused test sets</h3><p class="label">C-NMC test and AML were seen during development; only the preliminary test is a clean hold-out.</p></div>
+<div class="card"><h3>Few patients</h3><p class="label">3 to 15 normal patients per split; patient-level intervals are about ±10 points wide.</p></div>
+<div class="card"><h3>No patient IDs</h3><p class="label">BCCD and AML splits are by image, so detection and AML adaptation may be optimistic.</p></div>
+<div class="card red"><h3>No end-to-end labels</h3><p class="label">No public smear has a disease label per cell; malignant-cell detection on whole smears is untested.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>These limits are stated in the report next to each result. The prototype is a research tool, not a diagnostic device, and the low specificity on new patients would mean many false alarms in practice.</aside>
+</section>

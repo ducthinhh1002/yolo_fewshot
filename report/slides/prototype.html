@@ -1,0 +1,15 @@
+<section id="prototype">
+<div class="head">
+<p class="eyebrow">Prototype</p>
+<h2>A label, a measured confidence and a heatmap per cell</h2>
+</div>
+<div class="figure" style="height:320px;">
+<img src="/_blob/be70db8863b391692a7bb19d23998747" alt="Integrated-Gradients heatmaps for a normal C-NMC cell, an ALL C-NMC cell, a BCCD smear crop and an AML cell; attribution stays inside each cell" style="width:1040px; height:272px; object-fit:contain;">
+</div>
+<div class="row">
+<div class="card"><h3>Heatmap on the cell</h3><p class="label">Integrated Gradients from a black baseline: 99.6% of the attribution inside the cell, against 42.6% with Input × Gradient.</p></div>
+<div class="card"><h3>Honest confidence</h3><p class="label">Calibrated on familiar patients (ECE 2.1%), over-confident on new ones (78.5% stated, 69.6% correct). The page says so.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The prototype is a local web page running on the laptop GPU, 0.3 to 1.3 seconds per cell. It accepts a single cell or a smear; in smear mode YOLO finds up to ten white cells. It warns when a cell's size lies outside the training range. Temperature scaling did not improve calibration on held-out patients, so raw LoRA scores are kept.</aside>
+</section>

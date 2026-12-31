@@ -1,0 +1,138 @@
+{
+  "seeds": [
+    20261115,
+    20261122,
+    20261123
+  ],
+  "view_seed": 20261115,
+  "output": "runs/local_crosssource_full",
+  "model": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "max_vram_fraction": 0.9,
+  "cache_batch": 32,
+  "threads": 8,
+  "training": "configs/full_classification.json",
+  "arms": {
+    "raw": {
+      "family": "raw",
+      "augmentation": false,
+      "aml": [
+        "natural",
+        "segmented"
+      ]
+    },
+    "aug": {
+      "family": "raw",
+      "augmentation": true,
+      "aml": [
+        "natural",
+        "segmented"
+      ]
+    },
+    "reinhard": {
+      "family": "reinhard",
+      "augmentation": false,
+      "aml": [
+        "whole_reinhard",
+        "segmented_reinhard"
+      ]
+    },
+    "reinhard_aug": {
+      "family": "reinhard",
+      "augmentation": true,
+      "aml": [
+        "whole_reinhard",
+        "segmented_reinhard"
+      ]
+    },
+    "reinhard_aug_crop": {
+      "family": "crop",
+      "augmentation": true,
+      "aml": [
+        "segmented_reinhard_crop"
+      ]
+    }
+  },
+  "curve": {
+    "seed": 20261025,
+    "trials": 300,
+    "shots": [
+      1,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      400
+    ],
+    "head_steps": 15,
+    "head_lr": 0.005,
+    "logit_scale": 10.0
+  },
+  "primary_comparison": "reinhard_aug + LoRA on AML: segmented_reinhard (corrected) versus whole_reinhard (published, faulty mask)",
+  "policy": "Local GPU. Every arm, seed, method and query variant is reported. Checkpoints are selected on C-NMC val macro-F1 at 0.5 and hash-locked before any C-NMC test or AML inference. Segmentation was developed on BCCD train/val only. C-NMC test and AML were inspected in earlier runs, so both are exploratory follow-up, not blind tests.",
+  "min_battery_percent": 30,
+  "lora_runs": [
+    [
+      "raw",
+      20261115
+    ],
+    [
+      "raw",
+      20261122
+    ],
+    [
+      "raw",
+      20261123
+    ],
+    [
+      "aug",
+      20261115
+    ],
+    [
+      "aug",
+      20261122
+    ],
+    [
+      "aug",
+      20261123
+    ],
+    [
+      "reinhard",
+      20261115
+    ],
+    [
+      "reinhard",
+      20261122
+    ],
+    [
+      "reinhard",
+      20261123
+    ],
+    [
+      "reinhard_aug",
+      20261115
+    ],
+    [
+      "reinhard_aug",
+      20261122
+    ],
+    [
+      "reinhard_aug",
+      20261123
+    ],
+    [
+      "reinhard_aug_crop",
+      20261115
+    ],
+    [
+      "reinhard_aug_crop",
+      20261122
+    ],
+    [
+      "reinhard_aug_crop",
+      20261123
+    ]
+  ]
+}

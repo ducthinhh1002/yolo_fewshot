@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 @unittest.skipUnless((ROOT/'runs/devit_smoke/result.json').exists(),'Official DE-ViT smoke output not present')
 class DEViTOutputs(unittest.TestCase):
     def test_official_checkpoint_and_valid_forward(self):
-        d=json.loads((ROOT/'runs/devit_smoke/result.json').read_text())
+        d=json.loads((ROOT/'runs/devit_smoke/result.json').read_text(encoding='utf-8'))
         self.assertEqual(d['status'],'passed')
         self.assertEqual(d['upstream_commit'],'9cab390fbe78b3bc8d62c224411dce1c71056cf9')
         self.assertEqual(d['missing_learned_parameters'],[])
@@ -19,7 +19,7 @@ class DEViTOutputs(unittest.TestCase):
         self.assertEqual([r['shots_per_class'] for r in d['records']],[1,5,10,20])
 
     def test_support_query_budgets_and_nesting(self):
-        d=json.loads((ROOT/'runs/devit_smoke/result.json').read_text())
+        d=json.loads((ROOT/'runs/devit_smoke/result.json').read_text(encoding='utf-8'))
         with (ROOT/'data/episodes/detection.jsonl').open() as stream: canonical={r['shots_per_class']:r for r in map(json.loads,stream) if r['trial']==0}
         old=set()
         query=d['records'][0]['query_ids']

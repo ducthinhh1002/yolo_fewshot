@@ -1,0 +1,21 @@
+<section id="bug">
+<div class="head">
+<p class="eyebrow">Result 3 · Cross-source test</p>
+<h2>The stain mask decides the cross-source result</h2>
+</div>
+<div class="row" style="align-items:stretch;">
+<div class="card" style="flex:1.3;">
+<h3>What goes wrong</h3>
+<p class="label">C-NMC cells sit on black; AML cells sit on a bright smear. The stain mask took every non-black pixel as the cell, so on AML it covered the whole image (median 100%, against 16% on C-NMC) and painted plasma and red cells purple.</p>
+<p class="label">Fix: isolate the central cell first. Tuned on BCCD only (box IoU 0.79), never on AML.</p>
+</div>
+<div class="card red rise" style="flex:1; --i:0;">
+<p class="label">Linear head on AML, macro-F1</p>
+<p class="mid">35.9% → 71.6%</p>
+<p class="label">ProtoNet 36.3% → 73.3% · LoRA 53.0% → 71.3% (3 seeds)</p>
+</div>
+</div>
+<p class="small">Same trained models and threshold; only the AML input changed. With the whole-image mask the head calls 99.9% of AML cells normal.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>With the whole-image mask AML scores are near 36%, exactly what a model that calls every cell normal gets. Removing Reinhard alone does not help, because the models have never seen a bright background. Isolating the cell before colour normalisation brings AML to the low seventies. The improvement comes from the input, not from a better model.</aside>
+</section>

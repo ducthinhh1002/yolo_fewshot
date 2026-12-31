@@ -1,0 +1,11 @@
+<section id="pipeline">
+<div class="head">
+<p class="eyebrow">Method</p>
+<h2>YOLO finds the cells, DINOv2 classifies them</h2>
+</div>
+<div class="figure" style="height:560px;">
+<img src="/_blob/7542ef82684165c8a263467a731cf710" alt="Pipeline: smear image to YOLO WBC detector, cell isolation and Reinhard colour normalisation, DINOv2 backbone, then cosine prototype or linear head, ProtoNet projection, or LoRA, giving probability, confidence and an Integrated-Gradients heatmap; DE-ViT and continued self-supervised learning as alternatives" style="width:1290px; height:512px; object-fit:contain;">
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>A smear goes through YOLO11n, each white blood cell is cropped, separated from the background, colour-normalised with Reinhard and encoded by DINOv2-S/14. Four adapters are compared on the same supports: cosine prototype, linear head, Prototypical Network projection and LoRA on the last four blocks. DE-ViT and continued self-supervised learning are alternative branches evaluated in the same protocol.</aside>
+</section>

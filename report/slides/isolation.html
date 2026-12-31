@@ -1,0 +1,15 @@
+<section id="isolation">
+<div class="head">
+<p class="eyebrow">Method · Cell isolation</p>
+<h2>Cutting the cell out of a bright smear</h2>
+</div>
+<div class="figure" style="height:390px;">
+<img src="/_blob/fe3aa5d92077174b297460ef9258e47b" alt="Six BCCD validation crops and the isolated cells with the background dimmed; one keeps part of an adjacent red cell" style="width:960px; height:342px; object-fit:contain;">
+</div>
+<div class="row">
+<div class="card"><h3>How</h3><p class="label">Blue-minus-green score, two Otsu thresholds for nucleus and cytoplasm, keep the central component.</p></div>
+<div class="card"><h3>Tuned elsewhere</h3><p class="label">Chosen on BCCD train, checked on BCCD validation: box IoU 0.792 on both. No AML labels used.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>C-NMC cells are already cut out on black, so the models only know that format. For bright-field images we isolate the central stained cell and set the rest to black. The method was selected among eleven variants on a different dataset, BCCD, to avoid tuning on the AML test set. Its weakness: it can keep a piece of an adjacent red cell, as in the last example.</aside>
+</section>

@@ -1,0 +1,34 @@
+{
+  "protocol_version": "1.1.0",
+  "seed": 20261129,
+  "output": "runs/v11",
+  "model": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "training": "configs/full_classification.json",
+  "stain_reference": "runs/local_crosssource/reference.json",
+  "development_sets": ["cnmc_train", "cnmc_val"],
+  "folds": 5,
+  "inner_folds": 4,
+  "views": "8 dihedral views (rot90 x flip) of the train-fit Reinhard image; no colour augmentation",
+  "image_batch": 32,
+  "threads": 8,
+  "svm": {"pca": 128, "C": 2.0},
+  "ensemble": "mean of LoRA (5 fold models, 8-view TTA) and multi-layer D8 RBF-SVM probabilities, Platt-calibrated on out-of-fold scores",
+  "threshold_grid": [0.05, 0.95, 0.01],
+  "baselines": ["previous single LoRA runs/local_crosssource reinhard_aug 20261115", "size-only logistic regression"],
+  "final_sets": {
+    "cnmc_prelim": "primary, never used before: C-NMC preliminary-phase test, 1867 images, 28 new subjects",
+    "cnmc_test": "follow-up, inspected before",
+    "aml": "follow-up, inspected before; cell isolated before Reinhard"
+  },
+  "adaptation": {
+    "trials": 300,
+    "shots": [1, 5, 10, 20, 50],
+    "query_fraction": 0.5,
+    "lr_steps": 200,
+    "lr": 0.05,
+    "weight_decay": 0.01,
+    "l2sp": 1.0
+  },
+  "policy": "Everything that is selected (epochs, ensemble calibration, threshold) uses out-of-fold scores from patient-grouped CV on C-NMC train+val only. All weights, calibration and threshold are hash-locked before the preliminary test labels are read for the first and only time. C-NMC test and AML are reported as follow-up because they were inspected before. AML adaptation hyperparameters are fixed here before running it; AML has no patient IDs, so support and query may share patients."
+}

@@ -1,0 +1,23 @@
+<section id="newpatients">
+<div class="head">
+<p class="eyebrow">Result 5 · Untouched test, 27 new patients</p>
+<h2>Better tuning did not survive new patients</h2>
+</div>
+<div class="row" style="align-items:flex-start;">
+<div style="flex:1.25;">
+<table>
+<tr><th style="width:46%;">Macro-F1</th><th style="width:27%; text-align:right;">New patients</th><th style="width:27%; text-align:right;">C-NMC test</th></tr>
+<tr><td>LoRA (v1.0)</td><td style="text-align:right;">59.9%</td><td style="text-align:right;">76.0%</td></tr>
+<tr><td>Tuned ensemble (v1.1)</td><td style="text-align:right;">52.3%</td><td style="text-align:right;">79.0%</td></tr>
+<tr><td>Cell size only</td><td style="text-align:right;">58.7%</td><td style="text-align:right;">70.0%</td></tr>
+</table>
+</div>
+<div class="card red" style="flex:1;">
+<h3>Why it fails</h3>
+<p class="label">Median area of normal cells: 11.8% of the frame in training, <b>16.0%</b> in new patients, close to blasts (17.2%). Size-driven models call most normal cells abnormal: specificity 14.5%.</p>
+</div>
+</div>
+<p class="small">Rotation-aware LoRA, a 5-fold patient-grouped ensemble and an SVM reached 87.0% out of fold. Everything was locked before the preliminary test was opened once; one subject with copied images was removed first.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>Protocol v1.1 was our attempt to improve the model properly: select everything on patient-grouped out-of-fold scores and test once on a set nobody had used. The gains held only on patients that look like the development data. On new patients the tuned ensemble did worse than the v1.0 LoRA, because it exploited the size cue more strongly.</aside>
+</section>

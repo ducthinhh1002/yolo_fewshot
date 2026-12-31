@@ -1,0 +1,16 @@
+<section id="ablations">
+<div class="head">
+<p class="eyebrow">Supporting evidence</p>
+<h2>Self-supervised training and colour handling</h2>
+</div>
+<div class="row">
+<div class="figure" style="flex:1; height:330px;"><img src="/_blob/3daea98b834d1d18252f0dacb3308518" alt="Self-supervised losses over 10 epochs, and few-shot validation F1 where the original DINOv2 stays above both SSL checkpoints at 5 shots and more" style="width:760px; height:282px; object-fit:contain;"></div>
+<div class="figure" style="flex:1; height:330px;"><img src="/_blob/5c73edd14afda50aca0379df299b9a25" alt="Colour ablation: the four settings are within one point; on a patient-disjoint split the selected setting gains 0.05 points" style="width:760px; height:282px; object-fit:contain;"></div>
+</div>
+<div class="row">
+<div class="card"><h3>SSL: 64.7% → 63.1%</h3><p class="label">10 epochs on 3,455 unlabelled cells, 20-shot validation. Original backbone kept.</p></div>
+<div class="card"><h3>Colour: +0.8 points</h3><p class="label">Reinhard + augmentation on C-NMC validation; +0.05 on held-out patients.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>Both were in the proposal and both were run fully. SSL changed the backbone without collapse, but did not help few-shot classification, possibly because training crops differed from inference frames. Colour handling helps little on C-NMC because the dataset is already stain-normalised.</aside>
+</section>

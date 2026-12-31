@@ -1,0 +1,23 @@
+<section id="fulldata">
+<div class="head">
+<p class="eyebrow">Result 2 · All 3,455 training cells</p>
+<h2>LoRA is best with full labels, but over-calls normal cells</h2>
+</div>
+<div class="row" style="align-items:center;">
+<div style="flex:1.1;">
+<table>
+<tr><th style="width:40%;">Method</th><th style="width:20%; text-align:right;">Test F1</th><th style="width:20%; text-align:right;">Sens.</th><th style="width:20%; text-align:right;">Spec.</th></tr>
+<tr><td>Cosine</td><td style="text-align:right;">64.1%</td><td style="text-align:right;">79.1%</td><td style="text-align:right;">48.9%</td></tr>
+<tr><td>Linear head</td><td style="text-align:right;">71.1%</td><td style="text-align:right;">85.7%</td><td style="text-align:right;">55.1%</td></tr>
+<tr><td>ProtoNet</td><td style="text-align:right;">71.2%</td><td style="text-align:right;">86.7%</td><td style="text-align:right;">53.8%</td></tr>
+<tr><td>LoRA</td><td style="text-align:right;">75.3%</td><td style="text-align:right;">90.4%</td><td style="text-align:right;">57.3%</td></tr>
+</table>
+</div>
+<div class="figure" style="flex:1; height:440px;">
+<img src="/_blob/127f3239b3fea970e783679debb6f6c6" alt="Validation macro-F1 per epoch: the linear head rises steadily to about 84%; ProtoNet and LoRA peak in the first four epochs and then fluctuate" style="width:720px; height:396px; object-fit:contain;">
+</div>
+</div>
+<p class="small">C-NMC test, mean of 3 seeds. LoRA and ProtoNet peak within four epochs and then fluctuate: a sign of overfitting.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>With all labels LoRA gains about four points over the head: 75.3 ± 0.6% with Reinhard, and 74.6–76.3% across the four colour settings. All models have high sensitivity and specificity near 55%, so roughly half of the normal cells are flagged. The early peaks motivated adding rotation augmentation later.</aside>
+</section>

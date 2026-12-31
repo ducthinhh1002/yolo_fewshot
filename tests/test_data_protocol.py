@@ -114,7 +114,7 @@ class GeneratedArtifactTests(unittest.TestCase):
 
     def test_all_frozen_artifact_hashes_match(self):
         import hashlib
-        lock = json.loads((ROOT / 'data/provenance/manifests.lock.json').read_text())
+        lock = json.loads((ROOT / 'data/provenance/manifests.lock.json').read_text(encoding='utf-8'))
         self.assertGreaterEqual(len(lock), 14)
         for path, expected in lock.items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected, path)

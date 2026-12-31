@@ -1,0 +1,12 @@
+<section id="v11fig">
+<div class="head">
+<p class="eyebrow">Result 5 · Every model on the new test</p>
+<h2>No tuned model beats the v1.0 LoRA on new patients</h2>
+</div>
+<div class="figure" style="height:520px;">
+<img src="/_blob/f0f3a44ca2ae6bf64b64c0c8fa0aead2" alt="Bar charts on the preliminary test and AML for size-only, LoRA v1.0, rotation TTA, 5-fold LoRA, multi-layer SVM and the locked v1.1 ensemble, plus few-label adaptation curves" style="width:1580px; height:472px; object-fit:contain;">
+</div>
+<p class="small">Left: preliminary test (27 new patients, opened once). Middle: AML. Right: adding a few labelled AML cells (next slide).</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The green bar is the locked v1.1 ensemble. Each addition that helped out of fold, test-time augmentation, the fold ensemble, the SVM, makes things worse on new patients, because each exploits the training distribution, size included, more strongly.</aside>
+</section>

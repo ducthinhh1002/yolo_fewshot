@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Cell Screening Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#273895; --navy-dark:#1b2870; --red:#ee1d23; --red-soft:#fdecec;
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1c2233; --muted:#5d6680; --line:#dfe3ee;
+  --ok:#1f8a5b; --ok-soft:#e7f5ee; --warn:#b26a00; --warn-soft:#fff4e0;
+  --radius:14px; --shadow:0 1px 2px rgba(20,30,80,.06),0 6px 20px rgba(20,30,80,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff}
+.bar{height:5px;background:var(--red)}
+.top{max-width:1240px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.badge{background:#fff;color:var(--navy);font-weight:700;border-radius:8px;padding:6px 10px;letter-spacing:.04em}
+.top h1{font-size:22px;margin:0;font-weight:700}
+.top p{margin:2px 0 0;color:#c9d0ee;font-size:14px}
+.status{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px;color:#dfe4fb}
+.dot{width:9px;height:9px;border-radius:50%;background:#f5b400}
+.dot.ready{background:#3ddc84}
+main{max-width:1240px;margin:24px auto;padding:0 24px;display:grid;grid-template-columns:380px 1fr;gap:24px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin:0 0 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eef1f8;border-radius:10px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{border:0;background:transparent;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+label.field{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-bottom:16px}
+.drop{border:2px dashed #c4cbe0;border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+.drop.over,.drop:hover{border-color:var(--navy);background:#f3f5fd;color:var(--navy)}
+.drop b{color:var(--navy)}
+.preview{margin-top:14px;display:none;align-items:center;gap:12px}
+.preview img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.preview span{font-size:13px;color:var(--muted)}
+.examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}
+.ex{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px;cursor:pointer;text-align:left;font:inherit;transition:.15s}
+.ex:hover,.ex.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(39,56,149,.15)}
+.ex img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.ex small{display:block;font-size:11.5px;line-height:1.3;margin-top:5px;color:var(--ink)}
+.ex em{font-style:normal;font-size:11px;color:var(--muted)}
+.run{width:100%;margin-top:18px;border:0;border-radius:10px;padding:13px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.run:disabled{opacity:.55;cursor:wait}
+.msg{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+.msg.err{color:var(--red)}
+.facts{margin-top:20px}
+.facts div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.facts b{color:var(--navy)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:420px;color:var(--muted)}
+.empty svg{margin-bottom:14px}
+.warning{background:var(--warn-soft);color:#6b4300;border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.overview.smear{grid-template-columns:1fr}
+figure{margin:0}
+figure img{width:100%;border-radius:10px;display:block;background:#000}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.cells{display:grid;gap:18px;margin-top:20px}
+.cell{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:18px}
+@media (max-width:640px){.cell{grid-template-columns:1fr}.overview{grid-template-columns:1fr}}
+.cell h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.pill.abn{background:var(--red-soft);color:#b5121a}
+.pill.nor{background:var(--ok-soft);color:var(--ok)}
+.meter{height:12px;border-radius:6px;background:linear-gradient(90deg,#d9f0e5,#fde2e2);position:relative;margin:6px 0 4px}
+.meter i{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px}
+.meter s{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#9aa3bd;text-decoration:none}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:#f6f8fc;border-radius:10px;padding:10px}
+.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat b{font-size:18px;color:var(--navy)}
+.stat.bad b{color:var(--warn)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.spinner{width:34px;height:34px;border:4px solid #dfe3ee;border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{max-width:1240px;margin:8px auto 30px;padding:0 24px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span class="badge">USTH</span>
+    <div>
+      <h1>Few-shot Blood Cancer Cell Screening</h1>
+      <p>YOLO11n white-cell detection · DINOv2 with LoRA, ProtoNet or a cosine prototype · Integrated-Gradients heatmaps</p>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="health">Connecting to the GPU server…</span></div>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Input</h2>
+    <div class="seg" role="tablist">
+      <button id="m-cell" class="on" data-mode="cell">Single cell</button>
+      <button id="m-smear" data-mode="smear">Blood smear</button>
+    </div>
+    <label class="field" for="method">Classifier</label>
+    <select id="method">
+      <option value="lora" selected>LoRA fine-tuned DINOv2 (best)</option>
+      <option value="protonet">ProtoNet projection</option>
+      <option value="baseline">Cosine prototype (baseline)</option>
+    </select>
+    <label class="field">Image</label>
+    <div class="drop" id="drop"><b>Drop an image here</b> or click to browse<br><small>PNG, JPG or BMP, up to 12 MB</small></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="preview" id="preview"><img id="previewImg" alt=""><span id="previewName"></span></div>
+    <label class="field" style="margin-top:18px">Or try an example</label>
+    <div class="examples" id="examples"></div>
+    <button class="run" id="run" disabled>Analyse</button>
+    <div class="msg" id="msg"></div>
+    <div class="facts">
+      <h2 style="margin-top:6px">Measured performance</h2>
+      <div><span>LoRA, C-NMC test macro-F1</span><b>75.3%</b></div>
+      <div><span>YOLO11n WBC AP50, 20 images</span><b>96.7%</b></div>
+      <div><span>Calibration error, familiar patients</span><b>2.1%</b></div>
+      <div><span>Calibration error, new patients</span><b style="color:var(--warn)">10.5%</b></div>
+    </div>
+  </section>
+
+  <section class="card" id="out">
+    <div class="empty" id="empty">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="26" stroke="#c4cbe0" stroke-width="3"/><circle cx="32" cy="30" r="11" fill="#e6e9f4" stroke="#273895" stroke-width="3"/><circle cx="18" cy="44" r="4" fill="#fbd5d6"/><circle cx="46" cy="18" r="4" fill="#fbd5d6"/></svg>
+      <p><b>No analysis yet</b><br>Choose an image or an example, then press <b>Analyse</b>.</p>
+    </div>
+    <div id="result" hidden>
+      <div class="warning" id="warning"></div>
+      <div class="overview" id="overview"></div>
+      <div class="cells" id="cells"></div>
+    </div>
+  </section>
+</main>
+<footer>Research prototype for the USTH group project “Few-shot Learning in Blood Cancer Cell Detection”. Not a medical device; do not use for diagnosis. Images are processed on this computer only.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let mode = 'cell', chosen = null;
+
+function setMode(m){
+  mode = m;
+  for (const b of document.querySelectorAll('.seg button')) b.classList.toggle('on', b.dataset.mode === m);
+}
+for (const b of document.querySelectorAll('.seg button')) b.onclick = () => setMode(b.dataset.mode);
+
+function choose(blob, name, thumbUrl){
+  chosen = blob;
+  $('preview').style.display = 'flex';
+  $('previewImg').src = thumbUrl || URL.createObjectURL(blob);
+  $('previewName').textContent = name;
+  $('run').disabled = false;
+  $('msg').textContent = ''; $('msg').className = 'msg';
+}
+
+$('drop').onclick = () => $('file').click();
+$('file').onchange = () => { const f = $('file').files[0]; if (f) { clearExamples(); choose(f, f.name); } };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => {
+  e.preventDefault(); $('drop').classList.remove('over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) { clearExamples(); choose(f, f.name); }
+};
+function clearExamples(){ for (const x of document.querySelectorAll('.ex')) x.classList.remove('on'); }
+
+async function loadExamples(){
+  const list = await (await fetch('/api/examples')).json();
+  for (const item of list) {
+    const b = document.createElement('button');
+    b.className = 'ex';
+    const img = document.createElement('img'); img.src = '/api/thumb/' + item.id; img.alt = item.name;
+    const s = document.createElement('small'); s.textContent = item.name;
+    const t = document.createElement('em'); t.textContent = 'Ground truth: ' + item.truth;
+    b.append(img, s, t);
+    b.onclick = async () => {
+      clearExamples(); b.classList.add('on');
+      setMode(item.mode);
+      const blob = await (await fetch('/api/example/' + item.id)).blob();
+      choose(blob, item.name + ' (' + item.truth.toLowerCase() + ')', img.src);
+    };
+    $('examples').append(b);
+  }
+}
+
+async function health(){
+  try {
+    const r = await fetch('/api/health');
+    if (r.ok) { $('dot').classList.add('ready'); $('health').textContent = 'Models loaded on the local GPU'; return; }
+  } catch (e) {}
+  $('health').textContent = 'Server not reachable';
+}
+
+const pct = v => (100*v).toFixed(1) + '%';
+const methodName = {lora:'LoRA', protonet:'ProtoNet', baseline:'Cosine prototype'};
+
+function figure(src, caption){
+  const f = document.createElement('figure');
+  const i = document.createElement('img'); i.src = src; i.alt = caption;
+  const c = document.createElement('figcaption'); c.textContent = caption;
+  f.append(i, c); return f;
+}
+function stat(label, value, bad){
+  const d = document.createElement('div'); d.className = 'stat' + (bad ? ' bad' : '');
+  const s = document.createElement('span'); s.textContent = label;
+  const b = document.createElement('b'); b.textContent = value;
+  d.append(s, b); return d;
+}
+
+function render(d){
+  $('empty').hidden = true; $('result').hidden = false;
+  $('warning').textContent = d.warning;
+  const ov = $('overview'); ov.replaceChildren(); ov.className = 'overview' + (d.mode === 'smear' ? ' smear' : '');
+  if (d.mode === 'cell') {
+    ov.append(figure(d.original, 'Uploaded image'));
+    if (d.cells[0] && d.cells[0].model_input) ov.append(figure(d.cells[0].model_input, 'What the model sees: cell isolated from the background, colour-normalised'));
+  } else {
+    ov.append(figure(d.original, d.cells.length + ' white blood cell' + (d.cells.length === 1 ? '' : 's') + ' found by YOLO11n (confidence ≥ 0.25, up to 10)'));
+  }
+  const box = $('cells'); box.replaceChildren();
+  d.cells.forEach((c, i) => {
+    const el = document.createElement('article'); el.className = 'cell';
+    el.append(figure(c.heatmap, 'Integrated Gradients: ' + pct(c.explanation.share_inside_cell) + ' of attribution inside the cell'));
+    const right = document.createElement('div');
+    const h = document.createElement('h3');
+    h.textContent = (d.mode === 'smear' ? 'White cell ' + (i+1) : 'Prediction') + ' ';
+    const p = document.createElement('span'); p.className = 'pill ' + (c.label ? 'abn' : 'nor'); p.textContent = c.label_name;
+    h.append(p);
+    const meter = document.createElement('div'); meter.className = 'meter';
+    const mid = document.createElement('s'); const mark = document.createElement('i');
+    mark.style.left = 'calc(' + (100*c.score_abnormal).toFixed(1) + '% - 1px)';
+    meter.append(mid, mark);
+    const scale = document.createElement('div'); scale.className = 'scale';
+    scale.innerHTML = '<span>Normal</span><span>threshold 0.5</span><span>Abnormal</span>';
+    const stats = document.createElement('div'); stats.className = 'stats';
+    stats.append(stat('P(abnormal)', pct(c.score_abnormal)), stat('Confidence', pct(c.confidence)),
+                 stat('Cell size', pct(c.cell_area_fraction) + ' of frame', !c.cell_size_in_training_range));
+    if (c.wbc_confidence !== undefined) stats.append(stat('WBC detection', pct(c.wbc_confidence)));
+    const note = document.createElement('p'); note.className = 'note';
+    note.textContent = methodName[c.method] + ' classifier. ' + (c.cell_size_in_training_range
+      ? 'Cell size lies inside the range seen in training.'
+      : 'Cell size lies outside the range seen in training (8.1–24.5% of the frame): treat this prediction with extra caution.');
+    right.append(h, meter, scale, stats, note);
+    el.append(right); box.append(el);
+  });
+}
+
+$('run').onclick = async () => {
+  if (!chosen) return;
+  $('run').disabled = true; $('msg').className = 'msg'; $('msg').textContent = '';
+  $('result').hidden = true; $('empty').hidden = false;
+  $('empty').innerHTML = '<div class="spinner"></div><p>Analysing on the GPU…</p>';
+  try {
+    const r = await fetch('/api/analyze?mode=' + mode + '&method=' + $('method').value, {method:'POST', body:chosen});
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error);
+    if (!d.cells.length) throw Error('No white blood cell was found at the current threshold.');
+    render(d);
+    $('msg').textContent = 'Done.';
+  } catch (e) {
+    $('empty').innerHTML = '<p><b>No result</b><br>' + e.message.replace(/[<>&]/g, '') + '</p>';
+    $('msg').className = 'msg err'; $('msg').textContent = e.message;
+  } finally { $('run').disabled = false; }
+};
+
+// ?example=<id> selects that example and analyses it right away (handy when presenting).
+health();
+loadExamples().then(() => {
+  const want = new URLSearchParams(location.search).get('example');
+  const button = [...document.querySelectorAll('.ex')].find(b => b.querySelector('img').src.endsWith('/' + want));
+  if (button) { button.click(); setTimeout(() => $('run').click(), 400); }
+});
+</script>
+</body>
+</html>

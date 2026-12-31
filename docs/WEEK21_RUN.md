@@ -36,24 +36,9 @@ Giữ rõ định nghĩa: ProtoNet là learned residual projection episodic trê
 
 ## Demo
 
-```bash
-CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 .venv/bin/python scripts/serve_demo.py
-# Kiểm tra HTTP bằng terminal khác trên server:
-.venv/bin/python scripts/test_demo_http.py
-```
+Prototype của lượt này (heatmap Input×Gradient, điểm chưa hiệu chuẩn; mã đã gỡ khỏi repo) đã được thay bằng prototype chạy GPU local: `scripts/serve_local_demo.py` (tiếng Việt, cổng 7860) và `scripts/serve_web_demo.py` (tiếng Anh, cổng 7870). Xem `docs/DEMO_CONFIDENCE_HEATMAP.md`.
 
-Từ máy bạn:
-
-```powershell
-```
-
-Mở `http://localhost:7860`. Demo chỉ bind loopback trên server, không public. Có chọn ảnh đơn / ảnh nhiều tế bào, upload JPG/PNG/BMP, ví dụ validation và baseline/ProtoNet/LoRA (trial 0, 20-shot định trước, không chọn trial cao điểm).
-
-Mỗi tế bào trả nhãn, abnormal score **chưa hiệu chuẩn**, và heatmap **absolute Input×Gradient của logit lớp dự đoán**. Heatmap loại phần padding và đặt lại đúng kích thước ảnh; không phải phân đoạn hoặc bằng chứng nhân quả. Mode smear dùng YOLO full-supervision để tìm tối đa 10 vùng rồi phân loại từng crop; do không có box+cancer ground truth, chỉ là demo tích hợp, không xác thực chẩn đoán.
-
-Giới hạn upload 12 MB/16 megapixel; server giảm cạnh ảnh xuống tối đa 1600, xử lý lần lượt một request GPU để không nhân bộ nhớ. Không lưu ảnh upload xuống raw data.
-
-`verify_week21.py` kiểm tra prediction từ model đầy đủ khớp scores từ token cache (trial 0, 20-shot), heatmap không NaN/zero, và mode smear. `test_demo_http.py` kiểm tra tất cả classifier, ví dụ cell/smear và lỗi input HTTP.
+`verify_week21.py` kiểm tra prediction từ model đầy đủ khớp scores từ token cache (trial 0, 20-shot) và heatmap không NaN/zero.
 
 ## Đầu ra
 

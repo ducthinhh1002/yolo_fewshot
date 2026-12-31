@@ -1,0 +1,13 @@
+<section id="negative">
+<div class="head">
+<p class="eyebrow">What did not help</p>
+<h2>Three ideas from the proposal that did not pay off</h2>
+</div>
+<div class="row" style="flex:1;">
+<div class="card"><h3>Self-supervised DINOv2</h3><p class="mid">−1.6 pts</p><p class="label">10 epochs on 3,455 unlabelled cells changed the backbone but lowered 20-shot validation F1 from 64.7% to 63.1%.</p></div>
+<div class="card"><h3>DE-ViT as classifier</h3><p class="mid">48.7%</p><p class="label">On AML with 20 examples per class, against 65.7% for a cosine prototype on the same cells. On C-NMC: 54.9% against 59.4%.</p></div>
+<div class="card"><h3>Stain normalisation</h3><p class="mid">+0.8 pts</p><p class="label">Reinhard plus colour augmentation on C-NMC validation. C-NMC is already stain-normalised at the source.</p></div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>All three were run in the same paired protocol, so the comparisons are fair. DE-ViT is built to find objects of a class, not to separate two similar cell types, and its region classifier was trained on natural images. The DE-ViT classification run uses 5 trials and 500 query images per set; it is below the cosine prototype at 1, 5, 10 and 20 shots.</aside>
+</section>

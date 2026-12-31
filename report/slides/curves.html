@@ -1,0 +1,12 @@
+<section id="curves">
+<div class="head">
+<p class="eyebrow">Result 2 · Four classifiers, 300 trials</p>
+<h2>Learned adapters help a little, and equally</h2>
+</div>
+<div class="figure" style="height:510px;">
+<img src="/_blob/bd60a98fdb4b237d509a92bb01acdefc" alt="Few-shot macro-F1 for cosine prototype, linear head, ProtoNet and LoRA on C-NMC validation and test, 1 to 20 cells per class" style="width:1270px; height:462px; object-fit:contain;">
+</div>
+<p class="small">At 20 shots on the locked test: cosine 58.1%, head 61.3%, ProtoNet 60.4%, LoRA 61.2%. The spread between support draws (error bars) is larger than the gap between methods.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The left panel is validation, used for development; the right panel is the locked test. LoRA does not beat a plain linear head at this budget, which is why we kept the head-only control.</aside>
+</section>

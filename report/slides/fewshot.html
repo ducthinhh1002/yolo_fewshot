@@ -1,0 +1,14 @@
+<section id="fewshot">
+<div class="head">
+<p class="eyebrow">Background</p>
+<h2>Few-shot learning on a foundation model</h2>
+</div>
+<div class="row" style="flex:1;">
+<div class="card rise" style="--i:0;"><p class="mid">K</p><h3>Support set</h3><p class="label">K labelled cells per class, K = 1, 5, 10 or 20, drawn 300 times.</p></div>
+<div class="card rise" style="--i:1;"><p class="mid">22M</p><h3>Frozen DINOv2</h3><p class="label">A ViT-S/14 trained on 142 million images without labels turns each cell into 384 numbers.</p></div>
+<div class="card red rise" style="--i:2;"><p class="mid">≤ 0.1M</p><h3>Small adapter</h3><p class="label">Only a prototype, a head, a projection or low-rank LoRA weights are learned from the support.</p></div>
+</div>
+<p class="small">Query cells come from other patients. Every method sees the same 300 support sets and the same queries, so differences are paired.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>A foundation model already knows general visual features. With only a few labels we cannot retrain it, so we learn a very small adapter on top. Because results depend a lot on which cells happen to be in the support, we repeat every experiment 300 times and report the mean and spread.</aside>
+</section>

@@ -1,0 +1,18 @@
+{
+  "seed": 20261115,
+  "process_name": "VLLM:Engine",
+  "max_vram_gib": 16,
+  "model": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "output": "runs/stain_ablation",
+  "modes": ["original", "augmentation", "reinhard", "reinhard_augmentation"],
+  "batch_size": 16,
+  "workers": 4,
+  "support_views": 4,
+  "foreground_threshold": 15,
+  "lab_std_epsilon": 0.001,
+  "trials": 300,
+  "shots": [1, 5, 10, 20],
+  "threshold": 0.5,
+  "policy": "Train-only equal-image-weight foreground CIELAB mean/std reference, imagewise Reinhard transfer. Four support color views averaged in normalized embedding space, query single view. Frozen pretrained DINOv2 cosine prototypes, same support/query, validation development evaluation only. No test or external inference."
+}

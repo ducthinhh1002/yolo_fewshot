@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "images": 7205,
+  "threshold": 0.5,
+  "target_adaptation": false,
+  "results": [
+    {
+      "method": "head_only",
+      "metrics": {
+        "macro_f1": 0.35894335379367376,
+        "positive_f1": 0.010343778521448129,
+        "sensitivity": 0.005201958384332925,
+        "specificity": 0.999491998983998,
+        "balanced_accuracy": 0.5023469786841654,
+        "auroc": 0.6414042124289878,
+        "auprc": 0.604901737180618,
+        "tp": 17,
+        "tn": 3935,
+        "fp": 2,
+        "fn": 3251
+      },
+      "epoch_selected_on_cnmc_validation": 47
+    },
+    {
+      "method": "protonet",
+      "metrics": {
+        "macro_f1": 0.3601596589580374,
+        "positive_f1": 0.012754327361068934,
+        "sensitivity": 0.006425948592411261,
+        "specificity": 0.998983997967996,
+        "balanced_accuracy": 0.5027049732802036,
+        "auroc": 0.6301357379336545,
+        "auprc": 0.5964441760822365,
+        "tp": 21,
+        "tn": 3933,
+        "fp": 4,
+        "fn": 3247
+      },
+      "epoch_selected_on_cnmc_validation": 1
+    },
+    {
+      "method": "lora",
+      "metrics": {
+        "macro_f1": 0.5916194760732576,
+        "positive_f1": 0.42764378478664195,
+        "sensitivity": 0.2821297429620563,
+        "specificity": 0.9690119380238761,
+        "balanced_accuracy": 0.6255708404929662,
+        "auroc": 0.7739057381419536,
+        "auprc": 0.7530364787470485,
+        "tp": 922,
+        "tn": 3815,
+        "fp": 122,
+        "fn": 2346
+      },
+      "epoch_selected_on_cnmc_validation": 3
+    }
+  ],
+  "verification": [
+    {
+      "method": "head_only",
+      "images": 3,
+      "raw_vs_cache_max_abs": 5.066394805908203e-07
+    },
+    {
+      "method": "protonet",
+      "images": 3,
+      "raw_vs_cache_max_abs": 7.748603820800781e-07
+    },
+    {
+      "method": "lora",
+      "images": 3,
+      "raw_vs_cache_max_abs": 1.1920928955078125e-07
+    }
+  ],
+  "protocol": {
+    "source_sha256": {
+      "scripts/evaluate_full_aml.py": "a85937fc181bcc8a19994604ed9324946036df63323b683f50ad1767b1263893",
+      "scripts/run_full_classification.py": "0d7d4fa3c83c8f59bb1e13846d367728acfb15ad766a1e51bc1035d90545aea0",
+      "bloodcells/adaptation.py": "fa80cf6b068554077db9753439ce91b471d527c6ba69f75a47948927addd266b",
+      "bloodcells/stain.py": "1aa517f6cca153ba42693f86d15460fda1123c0e9cfec1b1059fac6c22271508",
+      "bloodcells/data.py": "a20ead684365ac7c7ae0a406911e104e5f3f3ccceb01e030473a23a053c1ed3a",
+      "configs/full_classification.json": "dc8c264e26ad07ad29d82c79b7b1586194b25947f0e7b3049cfcc59dde4abcc8",
+      "runs/stain_ablation/reference.json": "47b39253ec699ea296beaa4b9ece1a47c070c0ab88edd1d54d75f4606b7dacf0",
+      "data/splits/aml_external_test.csv": "9443e564b569e4362ae0044342bfff0b8f819a65c80bc1edda5d3a424a9a64f6",
+      "data/splits/cnmc_train.csv": "a11f54b5c3dd59954131513ac5881463925259802c0f26d181e3d36a44a04ad3"
+    },
+    "checkpoint_sha256": {
+      "head_only": "28ffd62703487ebfc58355fe6b23166a7a7d2dd848475ed5134c42d516c85b38",
+      "protonet": "52121a3b894c651057cfbcbf271ae90d4688d5f8564f298584f0f43d3f833286",
+      "lora": "165e60f98a34c6ab6adf993384e2d413d30be7c0d3d2466ceb4ecf5cc14d9a31"
+    },
+    "query_images": 7205,
+    "class_counts": {
+      "LYT": 3937,
+      "MYO": 3268
+    },
+    "target_adaptation": false,
+    "threshold": 0.5,
+    "preprocessing": "C-NMC train-fit Reinhard, single RGB aspect-pad224 query view"
+  },
+  "process_memory": {
+    "peak_process_memory_mib": 1736,
+    "samples": 100,
+    "monitor_errors": 0,
+    "limit_bytes": 20000000000,
+    "limit_breached": false,
+    "returncode": 0
+  },
+  "source_cnmc_test": {
+    "head_only": {
+      "macro_f1": 0.7130194776291525,
+      "positive_f1": 0.8347516326934494,
+      "sensitivity": 0.8583638583638583,
+      "specificity": 0.5536205316223648,
+      "balanced_accuracy": 0.7059921949931116,
+      "auroc": 0.7739461543311221,
+      "auprc": 0.856263893070437,
+      "tp": 2109,
+      "tn": 604,
+      "fp": 487,
+      "fn": 348
+    },
+    "protonet": {
+      "macro_f1": 0.6953278007906484,
+      "positive_f1": 0.8292873923257635,
+      "sensitivity": 0.8620268620268621,
+      "specificity": 0.5114573785517873,
+      "balanced_accuracy": 0.6867421202893247,
+      "auroc": 0.7631453483882448,
+      "auprc": 0.8511076939484052,
+      "tp": 2118,
+      "tn": 558,
+      "fp": 533,
+      "fn": 339
+    },
+    "lora": {
+      "macro_f1": 0.7614211923858407,
+      "positive_f1": 0.876070816676185,
+      "sensitivity": 0.9365079365079365,
+      "specificity": 0.5462878093492209,
+      "balanced_accuracy": 0.7413978729285787,
+      "auroc": 0.83078836836857,
+      "auprc": 0.895594047451115,
+      "tp": 2301,
+      "tn": 596,
+      "fp": 495,
+      "fn": 156
+    }
+  },
+  "training_images": 3455,
+  "class_labels": {
+    "0": "LYT typical lymphocyte",
+    "1": "MYO myeloblast proxy"
+  },
+  "limitations": [
+    "Different source, disease lineage and negative-cell maturity.",
+    "AML patient mapping unavailable; single source-trained checkpoint per method.",
+    "Scores uncalibrated on AML; fixed threshold0.5 from source protocol."
+  ]
+}

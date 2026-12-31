@@ -1,0 +1,17 @@
+<section id="adapters">
+<div class="head">
+<p class="eyebrow">Method · Four classifiers</p>
+<h2>From a fixed prototype to low-rank fine-tuning</h2>
+</div>
+<table>
+<tr><th style="width:24%;">Classifier</th><th style="width:52%;">What is learned</th><th style="width:24%; text-align:right;">Trained weights</th></tr>
+<tr><td>Cosine prototype</td><td>Nothing: mean embedding of each class</td><td style="text-align:right;">0</td></tr>
+<tr><td>Linear head</td><td>One linear layer on frozen features</td><td style="text-align:right;">770</td></tr>
+<tr><td>ProtoNet projection</td><td>Residual projection trained in episodes</td><td style="text-align:right;">~50k–200k</td></tr>
+<tr><td>LoRA + head</td><td>Low-rank updates of query/value in late blocks</td><td style="text-align:right;">6k–49k</td></tr>
+<tr><td>DE-ViT</td><td>Nothing: prototypes from example boxes</td><td style="text-align:right;">0</td></tr>
+</table>
+<p class="small">LoRA starts identical to DINOv2 (B = 0), so a bad update can only move it gradually. A head-only control separates the effect of the adapter from that of the head.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The ladder goes from no training at all to a parameter-efficient fine-tune of the backbone. The few-shot LoRA uses rank 4 on the last block; with all labels it uses rank 8 on the last four blocks. ProtoNet uses 64 hidden units in the few-shot setting and 256 with full data.</aside>
+</section>

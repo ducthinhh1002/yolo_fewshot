@@ -28,7 +28,7 @@ class ActualAdaptationOutputs(unittest.TestCase):
             self.assertEqual(data[method].shape,(120,3554))
             self.assertTrue(np.isfinite(data[method]).all())
             self.assertTrue(((data[method]>=0)&(data[method]<=1)).all())
-        cache=json.loads((OUT/'cache.json').read_text())
+        cache=json.loads((OUT/'cache.json').read_text(encoding='utf-8'))
         for split in ['train','val']:
             self.assertLess(cache[split]['parity_max_abs'],1e-5)
 
@@ -42,7 +42,7 @@ class ActualAdaptationOutputs(unittest.TestCase):
                     self.assertAlmostEqual(float(row['macro_f1']),original[key],places=6)
 
     def test_summary_and_no_test_use(self):
-        data=json.loads((OUT/'comparison.json').read_text())
+        data=json.loads((OUT/'comparison.json').read_text(encoding='utf-8'))
         self.assertFalse(data['test_used']); self.assertEqual(data['query'],'cnmc_val')
         self.assertEqual(data['lora_trainable_adapter_parameters'],6144)
         self.assertLess(data['memory']['peak_reserved_gib'],16)

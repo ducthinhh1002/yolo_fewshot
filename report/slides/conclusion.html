@@ -1,0 +1,27 @@
+<section id="conclusion">
+<div class="head">
+<p class="eyebrow">Conclusion</p>
+<h2>What we learned, and what comes next</h2>
+</div>
+<div class="row" style="flex:1;">
+<div class="card">
+<h3>Findings</h3>
+<ul class="text" style="display:flex; flex-direction:column; gap:14px;">
+<li>YOLO localises white cells with 20 labels almost as well as with 205.</li>
+<li>Head, ProtoNet and LoRA are close with few labels; LoRA is best with all labels (75.3%).</li>
+<li>Cells must be isolated before stain normalisation, and a size shortcut fails on new patients.</li>
+<li>20 labelled cells from a new source raise its score to 88%.</li>
+</ul>
+</div>
+<div class="card red">
+<h3>Next steps</h3>
+<ul class="text" style="display:flex; flex-direction:column; gap:14px;">
+<li>A second labelled B-ALL source with patient IDs, to test a size-invariant model honestly.</li>
+<li>Normalise by magnification instead of discarding size.</li>
+<li>Smears with a disease label per cell, for end-to-end evaluation.</li>
+</ul>
+</div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The prototype supports screening research and states where it should not be trusted. It is not a diagnostic tool. Code, protocol and reports are in the project repository.</aside>
+</section>

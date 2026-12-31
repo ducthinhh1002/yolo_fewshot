@@ -1,0 +1,297 @@
+{
+  "status": "passed",
+  "train_images": 3455,
+  "validation_images": 3554,
+  "test_images": 3548,
+  "supervision": "All retained C-NMC train labels, one seed",
+  "preprocessing": "Train-fit foreground CIELAB Reinhard, four train color views; single query view",
+  "threshold": 0.5,
+  "config": {
+    "seed": 20261115,
+    "process_name": "VLLM:Engine",
+    "max_vram_gib": 16,
+    "output": "runs/full_classification",
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "reference": "runs/stain_ablation/reference.json",
+    "epochs": 80,
+    "patience": 15,
+    "batch_size": 64,
+    "token_batch_size": 32,
+    "query_batch_size": 128,
+    "workers": 4,
+    "train_views": 4,
+    "projection_hidden": 256,
+    "projection_lr": 0.001,
+    "head_lr": 0.001,
+    "lora_lr": 0.0002,
+    "weight_decay": 0.01,
+    "lora_blocks": 4,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "prototype_support_per_class": 32,
+    "threshold": 0.5,
+    "policy": "Full3455 labeled C-NMC train images for all learned branches. Train-fit Reinhard reference, four support color views, single-view queries. Select checkpoints on C-NMC validation macro-F1 at0.5, then lock before follow-up C-NMC test. All training images visited each epoch. Test previously inspected in earlier experiments."
+  },
+  "results": [
+    {
+      "method": "head_only",
+      "training": {
+        "status": "passed",
+        "train_images": 3455,
+        "best_epoch": 47,
+        "epochs_completed": 62,
+        "best_validation_macro_f1": 0.8392445238321786,
+        "coverage_every_epoch": true,
+        "memory": {
+          "device": "NVIDIA H200",
+          "peak_allocated_gib": 0.08842658996582031,
+          "peak_reserved_gib": 0.10546875,
+          "allocator_limit_gib": 16
+        }
+      },
+      "validation": {
+        "macro_f1": 0.8392445238321786,
+        "positive_f1": 0.8952420701168614,
+        "sensitivity": 0.8948685857321652,
+        "specificity": 0.783923941227312,
+        "balanced_accuracy": 0.8393962634797386,
+        "auroc": 0.9027948000399518,
+        "auprc": 0.9307244278880479,
+        "tp": 2145,
+        "tn": 907,
+        "fp": 250,
+        "fn": 252
+      },
+      "test": {
+        "macro_f1": 0.7130194776291525,
+        "positive_f1": 0.8347516326934494,
+        "sensitivity": 0.8583638583638583,
+        "specificity": 0.5536205316223648,
+        "balanced_accuracy": 0.7059921949931116,
+        "auroc": 0.7739461543311221,
+        "auprc": 0.856263893070437,
+        "tp": 2109,
+        "tn": 604,
+        "fp": 487,
+        "fn": 348
+      }
+    },
+    {
+      "method": "protonet",
+      "training": {
+        "status": "passed",
+        "train_images": 3455,
+        "best_epoch": 1,
+        "epochs_completed": 16,
+        "best_validation_macro_f1": 0.8369469110432692,
+        "coverage_every_epoch": true,
+        "memory": {
+          "device": "NVIDIA H200",
+          "peak_allocated_gib": 0.11076593399047852,
+          "peak_reserved_gib": 0.12890625,
+          "allocator_limit_gib": 16
+        }
+      },
+      "validation": {
+        "macro_f1": 0.8369469110432692,
+        "positive_f1": 0.8946165038453544,
+        "sensitivity": 0.8977889027951607,
+        "specificity": 0.773552290406223,
+        "balanced_accuracy": 0.8356705966006919,
+        "auroc": 0.898477605794336,
+        "auprc": 0.9282588345669722,
+        "tp": 2152,
+        "tn": 895,
+        "fp": 262,
+        "fn": 245
+      },
+      "test": {
+        "macro_f1": 0.6953278007906484,
+        "positive_f1": 0.8292873923257635,
+        "sensitivity": 0.8620268620268621,
+        "specificity": 0.5114573785517873,
+        "balanced_accuracy": 0.6867421202893247,
+        "auroc": 0.7631453483882448,
+        "auprc": 0.8511076939484052,
+        "tp": 2118,
+        "tn": 558,
+        "fp": 533,
+        "fn": 339
+      }
+    },
+    {
+      "method": "lora",
+      "training": {
+        "status": "passed",
+        "train_images": 3455,
+        "best_epoch": 3,
+        "epochs_completed": 18,
+        "best_validation_macro_f1": 0.8524547986417252,
+        "coverage_every_epoch": true,
+        "memory": {
+          "device": "NVIDIA H200",
+          "peak_allocated_gib": 0.742767333984375,
+          "peak_reserved_gib": 1.25390625,
+          "allocator_limit_gib": 16
+        }
+      },
+      "validation": {
+        "macro_f1": 0.8524547986417252,
+        "positive_f1": 0.9094967532467533,
+        "sensitivity": 0.934918648310388,
+        "specificity": 0.749351771823682,
+        "balanced_accuracy": 0.842135210067035,
+        "auroc": 0.9090612761774748,
+        "auprc": 0.93579368339974,
+        "tp": 2241,
+        "tn": 867,
+        "fp": 290,
+        "fn": 156
+      },
+      "test": {
+        "macro_f1": 0.7614211923858407,
+        "positive_f1": 0.876070816676185,
+        "sensitivity": 0.9365079365079365,
+        "specificity": 0.5462878093492209,
+        "balanced_accuracy": 0.7413978729285787,
+        "auroc": 0.83078836836857,
+        "auprc": 0.895594047451115,
+        "tp": 2301,
+        "tn": 596,
+        "fp": 495,
+        "fn": 156
+      }
+    }
+  ],
+  "full_train_cosine_baseline": {
+    "val": {
+      "macro_f1": 0.7789469221873819,
+      "positive_f1": 0.8447528187337381,
+      "sensitivity": 0.8126825198164372,
+      "specificity": 0.7692307692307693,
+      "balanced_accuracy": 0.7909566445236033,
+      "auroc": 0.8670092873943194,
+      "auprc": 0.9125948186547238,
+      "tp": 1948,
+      "tn": 890,
+      "fp": 267,
+      "fn": 449
+    },
+    "test": {
+      "macro_f1": 0.6370698334762048,
+      "positive_f1": 0.7778229082047117,
+      "sensitivity": 0.7794057794057794,
+      "specificity": 0.4940421631530706,
+      "balanced_accuracy": 0.636723971279425,
+      "auroc": 0.674088735041989,
+      "auprc": 0.7908786498757902,
+      "tp": 1915,
+      "tn": 539,
+      "fp": 552,
+      "fn": 542
+    }
+  },
+  "selection_checkpoint_sha256": {
+    "head_only": "28ffd62703487ebfc58355fe6b23166a7a7d2dd848475ed5134c42d516c85b38",
+    "protonet": "52121a3b894c651057cfbcbf271ae90d4688d5f8564f298584f0f43d3f833286",
+    "lora": "165e60f98a34c6ab6adf993384e2d413d30be7c0d3d2466ceb4ecf5cc14d9a31"
+  },
+  "memory": [
+    {
+      "stage": "train_head_only_memory",
+      "peak_process_memory_mib": 850,
+      "samples": 9,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "cache_features_memory",
+      "peak_process_memory_mib": 1094,
+      "samples": 125,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "train_lora_memory",
+      "peak_process_memory_mib": 2028,
+      "samples": 58,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "test_head_only_memory",
+      "peak_process_memory_mib": 752,
+      "samples": 1,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "test_lora_memory",
+      "peak_process_memory_mib": 1616,
+      "samples": 6,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "verification_memory",
+      "peak_process_memory_mib": 862,
+      "samples": 2,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "train_protonet_memory",
+      "peak_process_memory_mib": 874,
+      "samples": 8,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "test_protonet_memory",
+      "peak_process_memory_mib": 774,
+      "samples": 1,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    },
+    {
+      "stage": "test_cache_features_memory",
+      "peak_process_memory_mib": 894,
+      "samples": 39,
+      "monitor_errors": 0,
+      "limit_bytes": 20000000000,
+      "limit_breached": false,
+      "returncode": 0
+    }
+  ],
+  "test_scope": "Exploratory follow-up on previously inspected C-NMC held-out fold",
+  "limitations": [
+    "One seed per learned model, full train labels.",
+    "Both labeled data budget and adaptation recipe differ from earlier few-shot results.",
+    "LoRA Q/V last4 blocks rank8, trainable linear head. ProtoNet learned residual projection with disjoint per-batch support/query training.",
+    "Test previously inspected; all checkpoints selected on validation before follow-up test."
+  ],
+  "checkpoint_verification": {
+    "status": "passed",
+    "raw_image_full_model_vs_cached_prediction_max_abs": 0.0,
+    "images": 3,
+    "adapter_parameter_keys": 16,
+    "nonzero_adapter_b": 24576
+  }
+}

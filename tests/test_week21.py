@@ -11,7 +11,7 @@ OUT=ROOT/'runs/week21'
 @unittest.skipUnless((OUT/'verification.json').exists(),'Expanded week21 outputs not present')
 class Week21Artifacts(unittest.TestCase):
     def test_300_trials_and_model_demo_parity(self):
-        v=json.loads((OUT/'verification.json').read_text())
+        v=json.loads((OUT/'verification.json').read_text(encoding='utf-8'))
         self.assertEqual(v['status'],'passed');self.assertEqual(v['trial_records'],4800)
         self.assertLess(v['baseline_max_macro_f1_difference'],1e-6)
         for r in v['checkpoint_and_gradient_checks']:
@@ -19,8 +19,8 @@ class Week21Artifacts(unittest.TestCase):
         self.assertFalse(v['test_used'])
 
     def test_matched_detection_annotation_budgets_and_queries(self):
-        a=json.loads((OUT/'devit/result.json').read_text())
-        b=json.loads((OUT/'yolo_matched/result.json').read_text())
+        a=json.loads((OUT/'devit/result.json').read_text(encoding='utf-8'))
+        b=json.loads((OUT/'yolo_matched/result.json').read_text(encoding='utf-8'))
         with (ROOT/'data/splits/bccd_val.csv').open() as stream:val=[r['sample_id'] for r in csv.DictReader(stream)]
         self.assertEqual(len(val),87)
         for d in [a,b]:
@@ -37,10 +37,10 @@ class Week21Artifacts(unittest.TestCase):
 
     def test_memory_monitor_and_evaluator(self):
         for name in ['devit','yolo_matched']:
-            m=json.loads((OUT/name/'memory_process.json').read_text())
+            m=json.loads((OUT/name/'memory_process.json').read_text(encoding='utf-8'))
             self.assertFalse(m['limit_breached']);self.assertEqual(m['returncode'],0)
             self.assertGreater(m['samples'],0);self.assertLess(m['peak_process_memory_mib']*1024**2,20_000_000_000)
-            e=json.loads((OUT/name/'evaluation.json').read_text())
+            e=json.loads((OUT/name/'evaluation.json').read_text(encoding='utf-8'))
             self.assertEqual(e['images'],87);self.assertEqual(e['ground_truth_wbc_boxes'],87)
             for r in e['results']:
                 self.assertTrue(0<=r['ap50']<=1);self.assertTrue(0<=r['ap_50_95']<=1)

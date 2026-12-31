@@ -1,0 +1,17 @@
+<section id="bugimages">
+<div class="head">
+<p class="eyebrow">Result 3 · What the model saw</p>
+<h2>Whole-image mask vs. cell isolation on AML images</h2>
+</div>
+<div class="row" style="align-items:center;">
+<div class="figure" style="flex:1.3; height:620px;">
+<img src="/_blob/ac27ffecd4c91b5baa9115f15eacff1a" alt="Top: a C-NMC cell under Reinhard and colour views. Middle and bottom: AML cells; the whole-image mask turns the image dark purple, cell isolation keeps the cell on black before Reinhard" style="width:740px; height:572px; object-fit:contain;">
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+<div class="card red"><h3>Whole-image mask</h3><p class="label">“Not black” meant “cell”: on AML that is 100% of the image, so everything became uniform purple.</p></div>
+<div class="card"><h3>Cell isolation</h3><p class="label">Isolate the stained cell first, then colour-normalise it, exactly like a C-NMC image.</p></div>
+</div>
+</div>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>Second column, middle and bottom rows: this is what the whole-image mask feeds to the models. It explains why they called every AML cell normal.</aside>
+</section>

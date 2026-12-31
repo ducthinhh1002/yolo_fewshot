@@ -25,7 +25,7 @@ class BaselineOutputs(unittest.TestCase):
     def test_all_paired_trials_are_present_and_summary_matches(self):
         with (OUT/'prototype_validation_trials.csv').open() as stream:
             rows = list(csv.DictReader(stream))
-        summary = json.loads((OUT/'prototype.json').read_text())
+        summary = json.loads((OUT/'prototype.json').read_text(encoding='utf-8'))
         self.assertEqual(len(rows),1200)
         self.assertFalse(summary['test_used'])
         self.assertEqual(summary['query'],'cnmc_val')
@@ -35,10 +35,10 @@ class BaselineOutputs(unittest.TestCase):
             self.assertAlmostEqual(np.mean([float(r['macro_f1']) for r in group]),summary['summary'][k]['macro_f1']['mean'])
 
     def test_demo_and_detector_do_not_claim_test_results(self):
-        detector = json.loads((OUT/'detector.json').read_text())
+        detector = json.loads((OUT/'detector.json').read_text(encoding='utf-8'))
         self.assertFalse(detector['test_used'])
         self.assertTrue(Path(detector['best_checkpoint']).is_file())
-        demo = json.loads((OUT/'pipeline_demo.json').read_text())
+        demo = json.loads((OUT/'pipeline_demo.json').read_text(encoding='utf-8'))
         self.assertEqual(len(demo['results']),8)
         for image in demo['results']:
             for cell in image['cells']:

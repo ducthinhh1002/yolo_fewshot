@@ -1,0 +1,14 @@
+<section id="repro">
+<div class="head">
+<p class="eyebrow">Open source and reproducibility</p>
+<h2>Everything runs on one laptop GPU</h2>
+</div>
+<div class="row">
+<div class="card rise" style="--i:0;"><p class="mid">8 GB</p><h3>One RTX 4060</h3><p class="label">Training, evaluation, DE-ViT and the prototype all run on an 8 GB laptop GPU.</p></div>
+<div class="card rise" style="--i:1;"><p class="mid">Locked</p><h3>Hash-checked inputs</h3><p class="label">Manifests, splits, episodes, configs and checkpoints are hashed; runners refuse changed inputs.</p></div>
+<div class="card rise" style="--i:2;"><p class="mid">Tests</p><h3>Automated checks</h3><p class="label">Patient leakage, label budgets, cache parity, segmentation and fold splits are unit-tested.</p></div>
+</div>
+<p class="small">Code, configurations, protocol and aggregate results are public; images, caches and weights stay out of the repository.</p>
+<div class="footer"><div class="bar"></div><p>Few-shot Learning in Blood Cancer Cell Detection · USTH</p><p class="pageno"></p></div>
+<aside>The whole pipeline runs on a Windows laptop, including DE-ViT without compiling its C++ extension. Seeds, model revisions and inputs are fixed, so every table can be regenerated with the commands in the report appendix.</aside>
+</section>

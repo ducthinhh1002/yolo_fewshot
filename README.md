@@ -15,7 +15,59 @@ BCCD cung cấp bounding box WBC. C-NMC cung cấp ảnh tế bào và nhãn B-A
 
 ## Kết quả hiện tại
 
-### Phân loại tế bào
+### DE-ViT, độ tin cậy và heatmap (29/11/2026)
+
+- DE-ViT chạy được trên Windows, không cần build C++. AP50 trên BCCD val khớp lượt server (20-shot: 44,60% so với 44,61%).
+- Trong cùng bài phân loại hem/ALL, cùng support và cùng 200 ảnh query mỗi tập, 20-shot: DE-ViT 54,32% so với cosine 55,26% trên C-NMC test, và 52,42% so với 66,01% trên AML. DE-ViT không tốt hơn prototype trên DINOv2. [Chi tiết](docs/DEVIT_CLASSIFICATION_STATUS.md).
+- Heatmap của demo đổi sang Integrated Gradients với mốc nền đen: 99,6% điểm nằm trong tế bào, so với 42,6% trước đây. LoRA có độ tin cậy sát thực tế trên test cũ (ECE 2,1%) nhưng quá tự tin trên bệnh nhân mới (ECE 10,5%). [Chi tiết](docs/DEMO_CONFIDENCE_HEATMAP.md).
+
+### Giao thức v1.1 và test trên bệnh nhân mới (29/11/2026)
+
+C-NMC preliminary test (1.820 ảnh, 27 bệnh nhân chưa từng dùng) được mở một lần sau khi khóa toàn bộ trọng số, hiệu chuẩn và ngưỡng bằng cross-validation theo bệnh nhân trên train+val.
+
+| Cấu hình | Preliminary test (mới) | C-NMC test cũ | AML đã tách |
+|---|---:|---:|---:|
+| LoRA tuần trước | 59,92% | 75,97% | 69,57% |
+| v1.1: LoRA xoay/lật 5 fold + SVM nhiều lớp | 52,29% | 78,99% | 61,70% |
+| Chỉ dùng kích thước tế bào | 58,71% | 70,02% | 75,15% |
+
+Cải tiến v1.1 chỉ tăng trên test cũ. Ở bệnh nhân mới, tế bào bình thường to gần bằng tế bào ALL (trung vị 16,0% so với 11,8% ảnh ở train), nên các mô hình dựa vào kích thước báo nhầm phần lớn tế bào bình thường. Khi có 20 ảnh AML có nhãn mỗi lớp, logistic regression trên đặc trưng DINOv2 đạt 88,26% trên phần AML còn lại (AML không có mã bệnh nhân nên con số có thể lạc quan). Chi tiết: [báo cáo v1.1](docs/V11_STATUS.md).
+
+
+### Classification dùng toàn bộ train
+
+Các lượt học có giám sát mới mặc định dùng toàn bộ tập train theo yêu cầu hiện tại. Lượt này huấn luyện trên **3.455 ảnh C-NMC train**, dùng Reinhard và color augmentation. Checkpoint được chọn bằng 3.554 ảnh validation rồi đánh giá bổ sung trên 3.548 ảnh test đã từng xem.
+
+| Phương pháp | Macro-F1 validation | Macro-F1 test bổ sung |
+|---|---:|---:|
+| Cosine prototype, toàn bộ train | 77,89% | 63,71% |
+| Classifier head | 83,92% | 71,30% |
+| ProtoNet projection | 83,69% | 69,53% |
+| LoRA bốn block cuối + head | **85,25%** | **76,14%** |
+
+LoRA dùng rank8/alpha16 trên Q/V của bốn block cuối. ProtoNet học projection384→256→384 với support/query disjoint trong train, rồi tạo prototype từ toàn bộ train để đánh giá. Cả ba nhánh học có giám sát đều duyệt đủ ảnh train mỗi epoch. Lượt này dùng một seed mỗi phương pháp. Specificity test của LoRA còn54,63%, cho thấy lỗi báo bất thường ở ảnh bình thường còn nhiều.
+
+![Kết quả classification dùng đủ train](output/figures/full_classification.png)
+
+Hướng dẫn và cấu hình nằm trong [full classification](docs/FULL_CLASSIFICATION_RUN.md), kết quả đầy đủ trong [báo cáo](docs/FULL_CLASSIFICATION_STATUS.md). Lệnh chạy sau khi đã tạo tham chiếu màu là `CUDA_VISIBLE_DEVICES=0 .venv23/bin/python scripts/run_full_classification.py`.
+
+### Khác nguồn với checkpoint full-data
+
+> **Đính chính 22/11/2026:** bảng ngay dưới bị lỗi tiền xử lý (mask Reinhard phủ gần như cả ảnh AML). Khi tách tế bào trước, với Reinhard + aug: Head 71,64%, ProtoNet 73,28%, LoRA 69,57%. Đối chứng chỉ dùng kích thước tế bào đạt 76,31%, nên chưa thể kết luận model học được hình thái bệnh chuyển nguồn. Các bảng AML few-shot cũ cũng đưa ảnh chưa tách nền vào model. Xem [báo cáo đã sửa](docs/LOCAL_CROSSSOURCE_STATUS.md).
+
+Các checkpoint full-data đã được đánh giá trực tiếp trên toàn bộ7.205 ảnh AML, gồm3.937 LYT và3.268 MYO, với ngưỡng0,5 và Reinhard tham chiếu C-NMC train.
+
+| Phương pháp | Macro-F1 AML | Sensitivity | Specificity |
+|---|---:|---:|---:|
+| Classifier head | 35,89% | 0,52% | 99,95% |
+| ProtoNet projection | 36,02% | 0,64% | 99,90% |
+| LoRA + head | **59,16%** | **28,21%** | **96,90%** |
+
+LoRA đạt kết quả cao hơn hai nhánh còn lại nhưng vẫn bỏ sót2.346/3.268 ảnh MYO ở ngưỡng đã định. Head-only/ProtoNet dự đoán phần lớn ảnh là bình thường. AML khác cả nguồn ảnh, dòng bệnh và loại tế bào đối chứng so với C-NMC, nên đây là stress test nhiều dạng domain shift. Model và ngưỡng được giữ theo giao thức nguồn.
+
+[Báo cáo AML full-data](docs/FULL_AML_STATUS.md) có AUROC/AUPRC và ma trận nhầm lẫn. Lượt này dùng mask Reinhard phủ cả ảnh AML; đánh giá đã sửa nằm ở [LOCAL_CROSSSOURCE_FULL_STATUS](docs/LOCAL_CROSSSOURCE_FULL_STATUS.md) và chạy lại bằng `scripts/run_local_crosssource.py`.
+
+### Phân loại tế bào qua các lượt few-shot trước đây
 
 Macro-F1 trung bình ± độ lệch chuẩn ở **20-shot**, qua **300 bộ support**. Mỗi bộ có 20 ảnh cho mỗi lớp. Các phương pháp dùng cùng support/query và ngưỡng quyết định 0,5.
 
@@ -60,6 +112,21 @@ Lượt SSL đã cập nhật trọng số và xuất checkpoint thành công. �
 ![Loss SSL và đánh giá validation](output/figures/ssl23_training_validation.png)
 
 Các bảng đầy đủ theo mức shot nằm trong [classification](docs/FINAL23_STATUS.md), [detection](docs/DETECTION23_STATUS.md), [cải thiện YOLO](docs/IMPROVE23_STATUS.md) và [SSL](docs/SSL23_STATUS.md). [Bản tổng hợp thực nghiệm](docs/EXPERIMENT_SUMMARY.md) ghi kết quả ở thời điểm kết thúc lượt đánh giá đầu tiên. Bảng YOLO phía trên sử dụng lượt cải tiến mới hơn.
+
+### Chuẩn hóa màu và augmentation
+
+Đã hoàn thành đối chứng bốn cấu hình trên C-NMC validation, dùng cùng 300 bộ support và DINOv2 đóng băng. Tham chiếu Reinhard CIELAB được fit bằng 3.455 ảnh train. Augmentation gộp đặc trưng của ảnh gốc và ba view màu cho mỗi ảnh support.
+
+| Cấu hình | Macro-F1 validation 20-shot |
+|---|---:|
+| Ảnh gốc | 64,74% |
+| Color augmentation | 65,15% |
+| Reinhard | 65,23% |
+| Reinhard + augmentation | 65,53% |
+
+Trên nhóm bệnh nhân development dành để đo lại, cấu hình kết hợp đạt 60,72%, so với 60,66% của ảnh gốc. Chênh lệch ở nhóm này nhỏ. Phép thử dùng frozen cosine prototype. Các nhánh LoRA và ProtoNet learned projection cần được đánh giá riêng với tiền xử lý mới.
+
+Chi tiết cách fit tham chiếu, ngân sách ảnh không nhãn và phân hoạch bệnh nhân nằm trong [báo cáo ablation](docs/STAIN_ABLATION_STATUS.md). [Hướng dẫn chạy](docs/STAIN_ABLATION_RUN.md) dùng `scripts/run_stain_ablation.py` và cấu hình `configs/stain_ablation.json`.
 
 ## Dữ liệu
 
@@ -197,17 +264,23 @@ Hậu tố `23`, `week21`, `week28` được giữ theo các lượt experiment 
 
 ## Prototype và heatmap
 
-Prototype hỗ trợ ảnh một tế bào, ảnh nhiều tế bào, nhãn, điểm dự đoán và heatmap Input×Gradient. Nó dùng checkpoint trial 0, 20-shot của lượt classification validation cùng detector baseline đủ nhãn. Cần có các artifact đó trước khi khởi động.
+Chạy trên GPU local (Windows), sau `scripts/run_local_crosssource.py --stage all`:
 
-```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/serve_demo.py --port 7860
+```powershell
+.venv\Scripts\python scripts\serve_local_demo.py
 ```
 
-Mở `http://127.0.0.1:7860` trên máy chạy ứng dụng. Heatmap thể hiện độ nhạy của logit dự đoán với pixel đầu vào. Điểm dự đoán chưa được hiệu chuẩn cho sử dụng lâm sàng. Dự án phục vụ nghiên cứu hỗ trợ sàng lọc.
+Bản web tiếng Anh, màu USTH, cùng model (http://127.0.0.1:7870). Thêm `?example=cnmc-all`, `cnmc-normal`, `aml-lyt`, `aml-myo` hoặc `bccd-smear` vào URL để tự phân tích ví dụ đó khi mở trang:
 
-## Công việc còn tiếp tục
+```powershell
+.venv\Scripts\python scripts\serve_web_demo.py
+```
 
-Detection đã cải thiện sau lượt train dài. Classification và chuyển nguồn còn nhiều hạn chế. Các phần còn lại gồm chuẩn hóa màu nhuộm cùng ablation augmentation, mở rộng số trial detection, phân tích SSL và hoàn thiện báo cáo kỹ thuật. Thí nghiệm tiếp theo cần ghi rõ khi sử dụng lại tập test đã xem.
+Prototype hỗ trợ ảnh một tế bào và ảnh nhiều tế bào; mỗi tế bào trả nhãn, xác suất bất thường, độ tin cậy, cảnh báo khi kích thước nằm ngoài phạm vi lúc huấn luyện, và heatmap Integrated Gradients. Độ tin cậy được đo trên C-NMC và quá tự tin trên bệnh nhân mới (xem `docs/DEMO_CONFIDENCE_HEATMAP.md`). Dự án phục vụ nghiên cứu hỗ trợ sàng lọc, không dùng để chẩn đoán.
+
+## Giới hạn còn lại
+
+Detection đạt gần mức đủ nhãn với 20 ảnh và lịch train dài. Classification còn phụ thuộc kích thước tế bào và giảm mạnh trên bệnh nhân mới; chuyển sang nguồn khác cần 20–50 ảnh có nhãn của nguồn đó. Chưa có dữ liệu smear có nhãn bệnh cho từng tế bào nên chưa đo được toàn bộ chuỗi detection + classification. Báo cáo kỹ thuật nằm trong `report/`. Thí nghiệm tiếp theo cần ghi rõ khi sử dụng lại tập test đã xem.
 
 ## Nguồn phương pháp
 

@@ -39,18 +39,7 @@ YOLO K-shot huấn luyện 15 epoch/shot với generic pretrained initialization
 
 ## Demo
 
-
-```powershell
-```
-
-Sau đó truy cập **http://localhost:7860**. Dịch vụ chỉ bind loopback trên server, không public. Nếu dịch vụ đã tắt:
-
-```bash
-cd /path/to/yolo_fewshot
-CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 .venv/bin/python scripts/serve_demo.py
-```
-
-Demo dùng checkpoint trial 0, 20-shot đã định trước, không chọn trial có điểm cao. Có ảnh validation mẫu, upload ảnh, chọn classifier, chế độ cell/smear và heatmap absolute Input×Gradient của logit lớp dự đoán. Đây là độ nhạy của mô hình, không phải segmentation, bằng chứng nhân quả hoặc vùng tổn thương được xác nhận. Score chưa calibration. BCCD không có nhãn ung thư từng box nên chế độ smear chỉ chứng minh tích hợp.
+Prototype của lượt này (heatmap Input×Gradient, điểm chưa hiệu chuẩn; mã đã gỡ khỏi repo) đã được thay bằng prototype chạy GPU local: `scripts/serve_local_demo.py` (tiếng Việt, cổng 7860) và `scripts/serve_web_demo.py` (tiếng Anh, cổng 7870). Xem `docs/DEMO_CONFIDENCE_HEATMAP.md`.
 
 ## Tài nguyên và bằng chứng
 
